@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="960" viewBox="0 0 800 960" fill="none">
+  <rect width="800" height="960" fill="#18191b"/>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#a8c7fa" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#d0bcff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#18191b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="960" fill="url(#grid)"/>
+  <rect width="800" height="960" fill="url(#glow)"/>
+  <circle cx="400" cy="300" r="120" stroke="#a8c7fa" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="400" cy="300" r="180" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1" stroke-dasharray="6 8"/>
+  <rect x="340" y="255" width="120" height="90" rx="12" fill="#1e1f20" stroke="#a8c7fa" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="372" cy="285" r="10" fill="#a8c7fa" fill-opacity="0.5"/>
+  <path d="M352 332 L386 298 L412 322 L430 306 L448 332 Z" fill="#a8c7fa" fill-opacity="0.35"/>
+</svg>
