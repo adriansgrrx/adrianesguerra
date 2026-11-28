@@ -61,35 +61,36 @@ export default function MobileNavbar({ profile, onNavigate }) {
   }, [isOpen]);
 
   const handleLinkClick = (id) => {
-    onNavigate(id);
+    document.body.style.overflow = '';
     setIsOpen(false);
+    onNavigate(id);
   };
 
   return (
     <>
       <header className="lg:hidden sticky top-0 z-50 h-14 bg-[#131314]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 flex items-center justify-between select-none">
-        {/* Left: Hamburger Button */}
+        {/* Left: Brand Name */}
+        <button
+          type="button"
+          onClick={() => handleLinkClick('overview')}
+          className="text-left text-base font-medium text-white tracking-tight hover:text-[#a8c7fa] transition-colors cursor-pointer focus:outline-none"
+          aria-label="Navigate to overview"
+        >
+          {profile.fullName}
+        </button>
+
+        {/* Right: Hamburger / Close Button */}
         <RippleButton
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           rippleColor="#a8c7fa"
           className="p-2 rounded-lg border-0 bg-[#1e1f20] hover:bg-[#282a2c] text-neutral-300 hover:text-white transition-colors"
-          aria-label="Toggle Navigation Menu"
+          aria-label={isOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+          aria-expanded={isOpen}
         >
           <span className="flex items-center justify-center">
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </span>
-        </RippleButton>
-
-
-        {/* Right: Contact Button */}
-        <RippleButton
-          type="button"
-          onClick={() => handleLinkClick('contact')}
-          rippleColor="#0a315b"
-          className="px-4 py-1.5 rounded-full border-0 bg-[#a8c7fa] hover:bg-[#d3e2ff] text-[#0a315b] text-xs font-medium transition-colors"
-        >
-          Contact
         </RippleButton>
       </header>
 

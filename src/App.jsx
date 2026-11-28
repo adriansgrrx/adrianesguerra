@@ -33,6 +33,7 @@ import {
 export default function App({ initialProjectSlug = null }) {
   const [activeSection, setActiveSection] = useState('overview');
   const [selectedProject, setSelectedProject] = useState(() => getProjectBySlug(initialProjectSlug));
+  const [showTopBlur, setShowTopBlur] = useState(false);
 
   // Keep the URL and document title in sync with the open project modal,
   // so every project has its own shareable, indexable URL (/projects/<slug>/).
@@ -63,9 +64,11 @@ export default function App({ initialProjectSlug = null }) {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Scrollspy to update active section based on scroll position
+  // Scrollspy to update active section and top progressive blur visibility
   useEffect(() => {
     const handleScroll = () => {
+      setShowTopBlur(window.scrollY > 16);
+
       const sectionIds = ['overview', 'about', 'projects', 'skills', 'experience', 'achievements', 'contact'];
       const scrollPosition = window.scrollY + 160;
 
@@ -82,12 +85,17 @@ export default function App({ initialProjectSlug = null }) {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const handleNavigate = (id) => {
     setActiveSection(id);
+    if (id === 'overview') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -152,7 +160,11 @@ export default function App({ initialProjectSlug = null }) {
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-14 lg:top-0 lg:left-[260px] xl:left-[280px] bottom-0 z-20"
       >
-        <ProgressiveBlur position="top" height="72px" />
+        <ProgressiveBlur
+          position="top"
+          height="72px"
+          className={`transition-opacity duration-200 ${showTopBlur ? 'opacity-100' : 'opacity-0'}`}
+        />
         <ProgressiveBlur position="bottom" height="96px" />
       </div>
 
