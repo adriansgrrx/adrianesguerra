@@ -88,7 +88,7 @@ export default function ContactSection({ contact }) {
   return (
     <section id="contact" className="scroll-mt-12 pb-24 pt-6">
       <div className="text-xs tracking-widest uppercase text-neutral-500 font-mono mb-8">
-        <span>05 / Direct Channel</span>
+        <span>05 / Contact Me</span>
       </div>
 
       <div className="space-y-10">

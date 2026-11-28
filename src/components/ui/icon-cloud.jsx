@@ -331,7 +331,7 @@ export function IconCloud({
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
-        className="rounded-lg"
+        className="max-w-full h-auto rounded-lg"
         aria-label="Interactive 3D Icon Cloud"
         role="img"
       />

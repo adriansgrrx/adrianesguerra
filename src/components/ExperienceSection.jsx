@@ -3,9 +3,14 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import { RippleButton } from '@/components/ui/ripple-button';
 
 export default function ExperienceSection({ experiences }) {
+  const [expandedId, setExpandedId] = useState(null);
   const [showAll, setShowAll] = useState(false);
 
   const visibleExperiences = showAll ? experiences : experiences.slice(0, 3);
+
+  const toggleExpand = (id) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <section id="experience" className="scroll-mt-12 border-b border-white/10 pb-16 pt-6">
@@ -13,59 +18,80 @@ export default function ExperienceSection({ experiences }) {
         <h2>03 / Experience</h2>
       </div>
 
-      <div className="space-y-8">
-        {visibleExperiences.map((exp, idx) => (
-          <React.Fragment key={exp.id}>
-            <article className="space-y-2.5">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2">
-                <div>
-                  <h3 className="text-base sm:text-lg font-medium text-white">
+      {/* Clean Editorial Collapsible List matching Credentials */}
+      <ul className="space-y-1">
+        {visibleExperiences.map((exp) => {
+          const isExpanded = expandedId === exp.id;
+          return (
+            <li
+              key={exp.id}
+              className="border-b border-white/5 py-3 transition-colors cursor-pointer group"
+              onClick={() => toggleExpand(exp.id)}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-1 flex-1 min-w-0">
+                  <div className="text-sm font-medium text-neutral-200 group-hover:text-white transition-colors">
                     {exp.role}
-                  </h3>
-                  <div className="text-xs sm:text-sm text-neutral-400 font-normal mt-0.5">
-                    {exp.company} {exp.location && <span className="text-neutral-500 font-mono text-xs">• {exp.location}</span>}
+                  </div>
+                  <div className="text-xs text-neutral-400 font-normal">
+                    <span>{exp.company}</span>
+                    {exp.location && (
+                      <span className="text-neutral-500 font-mono"> • {exp.location}</span>
+                    )}
                   </div>
                 </div>
-                <span className="text-xs text-neutral-500 font-mono shrink-0">
-                  {exp.period}
-                </span>
-              </div>
 
-              <p className="text-sm text-neutral-300 leading-relaxed font-normal">
-                {exp.description}
-              </p>
-
-              {/* Highlights */}
-              {exp.highlights && (
-                <ul className="space-y-1.5 pt-1 text-xs sm:text-sm text-neutral-400">
-                  {exp.highlights.map((h, hIdx) => (
-                    <li key={hIdx} className="flex items-start gap-2">
-                      <span className="text-[#a8c7fa]">•</span>
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {exp.tags.map((tag, tIdx) => (
-                  <span
-                    key={tIdx}
-                    className="px-2 py-0.5 rounded bg-white/5 border border-white/5 text-neutral-300 text-xs font-mono"
-                  >
-                    {tag}
+                <div className="flex items-center gap-2 shrink-0 pt-0.5">
+                  <span className="text-xs text-neutral-500 font-mono">
+                    {exp.period}
                   </span>
-                ))}
+                  <button
+                    type="button"
+                    aria-label={isExpanded ? 'Collapse details' : 'Expand details'}
+                    className="text-neutral-500 group-hover:text-neutral-300 transition-colors cursor-pointer"
+                  >
+                    {isExpanded ? (
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
               </div>
-            </article>
 
-            {idx < visibleExperiences.length - 1 && (
-              <div className="border-b border-white/5 my-6" />
-            )}
-          </React.Fragment>
-        ))}
-      </div>
+              {/* Expandable Details */}
+              {isExpanded && (
+                <div className="pt-3 pb-2 space-y-2.5 text-xs text-neutral-300 animate-fadeIn">
+                  {exp.description && (
+                    <p className="leading-relaxed font-normal text-neutral-400">
+                      {exp.description}
+                    </p>
+                  )}
+                  {exp.highlights && exp.highlights.length > 0 && (
+                    <ul className="space-y-1 text-neutral-400 pl-2 border-l border-white/10 my-2">
+                      {exp.highlights.map((h, hIdx) => (
+                        <li key={hIdx}>• {h}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {exp.tags && exp.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1 pt-1">
+                      {exp.tags.map((tag, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="px-2 py-0.5 rounded bg-white/5 text-[11px] font-mono text-neutral-400"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
 
       {experiences.length > 3 && (
         <div className="pt-8 flex justify-center">
