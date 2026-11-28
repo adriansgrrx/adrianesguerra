@@ -33,6 +33,41 @@ export default function App({ initialProjectSlug = null }) {
   const [activeSection, setActiveSection] = useState('home');
   const [selectedProject, setSelectedProject] = useState(() => getProjectBySlug(initialProjectSlug));
   const [showTopBlur, setShowTopBlur] = useState(false);
+  const [theme, setTheme] = useState('system');
+
+  // Hydrate saved theme preference on client mount
+  useEffect(() => {
+    const saved = window.localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark' || saved === 'system') {
+      setTheme(saved);
+    }
+  }, []);
+
+  // Apply resolved theme class to <html> and listen for OS changes in 'system' mode
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const applyTheme = () => {
+      const resolved = theme === 'system' ? (mediaQuery.matches ? 'dark' : 'light') : theme;
+      const root = document.documentElement;
+      root.classList.toggle('dark', resolved === 'dark');
+      root.classList.toggle('light', resolved === 'light');
+      root.style.colorScheme = resolved;
+
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+      if (metaThemeColor) {
+        metaThemeColor.setAttribute('content', resolved === 'dark' ? '#131314' : '#fafafa');
+      }
+    };
+
+    applyTheme();
+    window.localStorage.setItem('theme', theme);
+
+    if (theme === 'system') {
+      mediaQuery.addEventListener('change', applyTheme);
+      return () => mediaQuery.removeEventListener('change', applyTheme);
+    }
+  }, [theme]);
 
   // Keep the URL and document title in sync with the open project modal,
   // so every project has its own shareable, indexable URL (/projects/<slug>/).
@@ -119,7 +154,12 @@ export default function App({ initialProjectSlug = null }) {
       </div>
 
       {/* Mobile Sticky Header */}
-      <MobileNavbar profile={profileData} onNavigate={handleNavigate} />
+      <MobileNavbar
+        profile={profileData}
+        onNavigate={handleNavigate}
+        theme={theme}
+        onThemeChange={setTheme}
+      />
 
       {/* Split-Screen Shell: Fixed 20% Sidebar, 80% Main Canvas */}
       <div className="relative z-10 flex min-h-screen w-full">
@@ -128,6 +168,8 @@ export default function App({ initialProjectSlug = null }) {
           profile={profileData}
           activeSection={activeSection}
           onNavigate={handleNavigate}
+          theme={theme}
+          onThemeChange={setTheme}
         />
 
         {/* Right Scrollable Editorial Content Canvas (80% portion on Desktop, centered container with large margins) */}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { RippleButton } from '@/components/ui/ripple-button';
+import ThemeToggle from './ThemeToggle';
 
 const navItems = [
   { id: 'projects', label: 'Projects' },
@@ -11,7 +12,7 @@ const navItems = [
 ];
 
 
-export default function Sidebar({ profile, activeSection, onNavigate }) {
+export default function Sidebar({ profile, activeSection, onNavigate, theme, onThemeChange }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
@@ -75,8 +76,12 @@ export default function Sidebar({ profile, activeSection, onNavigate }) {
         </nav>
       </div>
 
-      {/* Footer Area: Copy Email & Text Links */}
+      {/* Footer Area: Theme Toggle, Copy Email & Text Links */}
       <div className="pt-6 border-t border-white/10 space-y-3 mt-6 lg:mt-0">
+        <div className="flex items-center">
+          <ThemeToggle theme={theme} onChange={onThemeChange} />
+        </div>
+
         {/* Interactive Copy Email */}
         <RippleButton
           type="button"
@@ -94,7 +99,7 @@ export default function Sidebar({ profile, activeSection, onNavigate }) {
         </RippleButton>
 
         {/* Text Links */}
-        <div className="flex items-center justify-between text-xs text-neutral-400 pt-1">
+        <div className="flex items-center text-xs text-neutral-400 pt-1">
           <div className="flex items-center space-x-3">
             <a
               href="https://github.com/adriansgrrx"
@@ -114,17 +119,6 @@ export default function Sidebar({ profile, activeSection, onNavigate }) {
               LinkedIn
             </a>
           </div>
-
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('contact');
-            }}
-            className="text-[11px] font-mono text-[#a8c7fa] hover:underline"
-          >
-            CV
-          </a>
         </div>
       </div>
     </aside>

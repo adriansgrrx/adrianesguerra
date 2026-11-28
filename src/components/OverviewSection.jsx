@@ -120,7 +120,10 @@ export default function OverviewSection({ profile }) {
       {stats.length > 0 && (
         <div className="flex flex-col sm:flex-row divide-y sm:divide-y-0 sm:divide-x divide-white/10 pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-white/10">
           {stats.map((stat, idx) => {
-            const accentColor = stat.accent || (idx % 2 === 0 ? '#a8c7fa' : '#d0bcff');
+            const accentClass =
+              stat.accent === '#d0bcff' || (!stat.accent && idx % 2 !== 0)
+                ? 'text-[#d0bcff]'
+                : 'text-[#a8c7fa]';
 
             return (
               <div
@@ -129,8 +132,7 @@ export default function OverviewSection({ profile }) {
               >
                 <div className="flex items-center justify-between gap-2">
                   <div
-                    className="font-mono text-base sm:text-lg font-semibold tracking-tight flex items-center gap-1.5"
-                    style={{ color: accentColor }}
+                    className={`font-mono text-base sm:text-lg font-semibold tracking-tight flex items-center gap-1.5 ${accentClass}`}
                   >
                     {renderStatIcon(stat.icon, stat.id)}
                     <span className="truncate">{stat.value}</span>

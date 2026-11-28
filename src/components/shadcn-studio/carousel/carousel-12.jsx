@@ -146,9 +146,8 @@ const RadialCarousel = ({ projects = [], onSelectProject }) => {
               aria-label={isActive ? `Open details for ${project.title}` : `Focus ${project.title}`}
             >
               <div
-                className={`relative flex size-full flex-col justify-between overflow-hidden rounded-2xl bg-[#18191b] p-5 shadow-xl transition-shadow duration-200 ${
-                  isActive ? 'shadow-black/75' : 'shadow-black/50'
-                }`}
+                data-carousel-card="true"
+                className="relative flex size-full flex-col justify-between overflow-hidden rounded-2xl bg-[#18191b] p-5"
               >
                 {/* Background image (falls back to placeholder until project images are added) */}
                 <img
@@ -169,8 +168,8 @@ const RadialCarousel = ({ projects = [], onSelectProject }) => {
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-0 transition-colors duration-200 ${
                     isActive
-                      ? 'bg-gradient-to-t from-[#131314] via-[#131314]/85 to-[#131314]/30'
-                      : 'bg-[#131314]/75'
+                      ? 'carousel-scrim-active bg-gradient-to-t from-[#131314] via-[#131314]/85 to-[#131314]/30'
+                      : 'carousel-scrim-inactive bg-[#131314]/75'
                   }`}
                 />
 
