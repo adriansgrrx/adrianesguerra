@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { RippleButton } from '@/components/ui/ripple-button';
 import RadialCarousel from '@/components/shadcn-studio/carousel/carousel-12';
 
-export default function ProjectsSection({ projects, projectTypes, onSelectProject }) {
+export default function ProjectsSection({ projects, projectTypes }) {
   const [selectedType, setSelectedType] = useState('All');
 
   const filteredProjects = selectedType === 'All'
@@ -36,10 +36,7 @@ export default function ProjectsSection({ projects, projectTypes, onSelectProjec
         </div>
       </div>
 
-      <RadialCarousel
-        projects={filteredProjects}
-        onSelectProject={onSelectProject}
-      />
+      <RadialCarousel projects={filteredProjects} />
     </section>
   );
 }

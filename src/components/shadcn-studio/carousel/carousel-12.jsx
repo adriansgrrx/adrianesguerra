@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { motion } from 'motion/react'
-import { ArrowUpRight, ExternalLink } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 import { Carousel, CarouselNext, CarouselPrevious } from '@/components/ui/carousel'
 
@@ -52,15 +52,28 @@ function SideProgressiveBlur({ side }) {
   )
 }
 
-function getDemoUrl(project) {
-  if (!project) return null
-  const rawUrl = project.demoUrl || project.liveUrl || project.demo || project.demoLink
-  if (typeof rawUrl !== 'string') return null
+function isValidUrl(rawUrl) {
+  if (typeof rawUrl !== 'string') return false
   const trimmed = rawUrl.trim()
   if (!trimmed || trimmed === '#' || trimmed.toLowerCase() === 'n/a' || trimmed.startsWith('javascript:')) {
-    return null
+    return false
   }
-  return trimmed
+  return true
+}
+
+function getProjectUrl(project) {
+  if (!project) return null
+  const candidates = [
+    project.demoUrl,
+    project.liveUrl,
+    project.demo,
+    project.demoLink,
+    project.githubUrl,
+  ]
+  for (const url of candidates) {
+    if (isValidUrl(url)) return url.trim()
+  }
+  return null
 }
 
 function arcStyle(offset) {
@@ -76,7 +89,7 @@ function arcStyle(offset) {
   }
 }
 
-const RadialCarousel = ({ projects = [], onSelectProject }) => {
+const RadialCarousel = ({ projects = [] }) => {
   const total = projects.length
   const [active, setActive] = React.useState(0)
 
@@ -127,23 +140,31 @@ const RadialCarousel = ({ projects = [], onSelectProject }) => {
 
           const { x, rotateY, scale, opacity, zIndex } = arcStyle(offset)
           const isActive = offset === 0
-          const demoUrl = getDemoUrl(project)
+          const projectUrl = getProjectUrl(project)
 
           return (
             <motion.div
               key={project.id ?? i}
-              className="absolute top-2 left-1/2 cursor-pointer"
+              className={`absolute top-2 left-1/2 ${!isActive || projectUrl ? 'cursor-pointer' : 'cursor-default'}`}
               style={{ width: 276, height: 320, marginLeft: -138, zIndex }}
               animate={{ x, rotateY, scale, opacity }}
               transition={SPRING}
               onClick={() => {
                 if (isActive) {
-                  onSelectProject?.(project)
+                  if (projectUrl) {
+                    window.open(projectUrl, '_blank', 'noopener,noreferrer')
+                  }
                 } else {
                   setActive(i)
                 }
               }}
-              aria-label={isActive ? `Open details for ${project.title}` : `Focus ${project.title}`}
+              aria-label={
+                isActive
+                  ? projectUrl
+                    ? `View ${project.title}`
+                    : project.title
+                  : `Focus ${project.title}`
+              }
             >
               <div
                 data-carousel-card="true"
@@ -180,36 +201,31 @@ const RadialCarousel = ({ projects = [], onSelectProject }) => {
                   </h3>
                 </div>
 
-                {/* Bottom Description & Active-only Action Bar */}
+                {/* Bottom Description & Active-only View Link */}
                 <div className="relative z-10 space-y-3 pt-2">
                   <p className="text-xs leading-relaxed text-neutral-300 line-clamp-4">
                     {project.description}
                   </p>
 
-                  <motion.div
-                    className="flex items-center justify-between gap-2"
-                    animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 10 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <span className="inline-flex items-center gap-1 text-xs font-mono text-[#a8c7fa]">
-                      <span>View Details</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
-
-                    {demoUrl && (
+                  {projectUrl && (
+                    <motion.div
+                      className="flex items-center justify-between gap-2"
+                      animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 10 }}
+                      transition={{ duration: 0.25 }}
+                    >
                       <a
-                        href={demoUrl}
+                        href={projectUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 rounded bg-[#282a2c] hover:bg-[#333538] px-2 py-0.5 text-[11px] font-mono text-[#a8c7fa] hover:text-white transition-colors"
-                        aria-label={`View live demo for ${project.title}`}
+                        className="inline-flex items-center gap-1 text-xs font-mono text-[#a8c7fa] hover:underline underline-offset-4"
+                        aria-label={`View ${project.title}`}
                       >
-                        <span>Demo</span>
-                        <ExternalLink className="h-3 w-3" />
+                        <span>View</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
-                    )}
-                  </motion.div>
+                    </motion.div>
+                  )}
                 </div>
               </div>
             </motion.div>
