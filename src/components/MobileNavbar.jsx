@@ -112,13 +112,13 @@ export default function MobileNavbar({ profile, onNavigate }) {
 
       {/* Fullscreen Mobile Dropdown */}
       {isOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-14 bottom-0 bg-[#131314] z-40 flex flex-col justify-between p-6 sm:p-8 overflow-y-auto animate-fadeIn">
-          <nav className="flex flex-col space-y-1.5 w-full pt-2">
+        <div className="lg:hidden fixed inset-x-0 top-14 bottom-0 bg-[#131314] z-40 flex flex-col justify-between px-4 sm:px-6 py-5 sm:py-6 overflow-y-auto animate-fadeIn">
+          <nav className="flex flex-col space-y-1 w-full">
             {navLinks.map((link) => (
               <button
                 key={link.id}
                 onClick={() => handleLinkClick(link.id)}
-                className="text-left py-3 px-4 rounded-xl text-base sm:text-lg font-medium text-neutral-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+                className="text-left py-2.5 px-2 -mx-2 rounded-xl text-base sm:text-lg font-medium text-neutral-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
               >
                 {link.label}
               </button>
