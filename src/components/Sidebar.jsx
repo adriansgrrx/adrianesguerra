@@ -3,8 +3,6 @@ import confetti from 'canvas-confetti';
 import { RippleButton } from '@/components/ui/ripple-button';
 
 const navItems = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
@@ -36,10 +34,10 @@ export default function Sidebar({ profile, activeSection, onNavigate }) {
         <div className="p-3">
           <button
             type="button"
-            onClick={() => onNavigate('overview')}
+            onClick={() => onNavigate('home')}
             className="text-left w-full group cursor-pointer block focus:outline-none"
-            aria-label="Navigate to overview"
-            title="Navigate to Overview"
+            aria-label="Navigate to home"
+            title="Navigate to Home"
           >
             <div>
               <p className="text-xl lg:text-md font-medium text-white tracking-tight group-hover:text-[#a8c7fa] transition-colors">

@@ -11,7 +11,7 @@ export const profileData = {
     tagline:
       "MDA @Vertiv | Ex-General Motors PH | AI Enthusiast | Computer Engineer | LSSYB Trained",
     callToActionHighlight: "Let's solve real-world problems together.",
-    avatar: "/avatar-256.jpg",
+    avatar: "/avatar.png",
     logo: "/brand-icon.png",
     badges: [
       {
@@ -76,6 +76,8 @@ export const profileData = {
     heading: "About",
     headingHighlight: "Me",
     subtitle: "Computer Engineer • PUP Manila",
+    summary:
+      "Computer Engineer building practical AI, data automation, and full-stack software — spanning GenAI chat agents and master data at Vertiv, analytics automation at General Motors, Flutter apps at 8Box Solutions, and award-winning computer vision projects.",
     paragraphs: [
       "Professional experience spanning master data administration and GenAI chat agent development at Vertiv, server analytics and Python/KNIME automation at General Motors, and production mobile app development in Flutter at 8Box Solutions.",
       "One of the developers of SnapTrash (Most Creative Award at AppCon 2024), a YOLOv8-based computer vision defect detection thesis achieving 83% mAP, and data-driven disaster risk analytics for urban flooding in Mandaue City.",
@@ -136,6 +138,13 @@ export const profileData = {
       label: "Adrian Esguerra",
       href: "https://www.linkedin.com/in/adrian-esguerra-44a899189/",
       icon: "Linkedin",
+    },
+    {
+      id: "facebook",
+      name: "Facebook",
+      label: "Adrian Esguerra",
+      href: "https://www.facebook.com/",
+      icon: "Facebook",
     },
     {
       id: "website",

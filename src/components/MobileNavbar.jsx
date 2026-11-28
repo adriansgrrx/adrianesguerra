@@ -22,7 +22,7 @@ export default function MobileNavbar({ profile, onNavigate }) {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    onNavigate('overview');
+    onNavigate('home');
   };
 
   const handleCopyEmail = () => {
@@ -39,8 +39,6 @@ export default function MobileNavbar({ profile, onNavigate }) {
   };
 
   const navLinks = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'about', label: 'About' },
     { id: 'projects', label: 'Projects' },
     { id: 'skills', label: 'Skills' },
     { id: 'experience', label: 'Experience' },
@@ -72,9 +70,9 @@ export default function MobileNavbar({ profile, onNavigate }) {
         {/* Left: Brand Name */}
         <button
           type="button"
-          onClick={() => handleLinkClick('overview')}
+          onClick={() => handleLinkClick('home')}
           className="text-left text-base font-medium text-white tracking-tight hover:text-[#a8c7fa] transition-colors cursor-pointer focus:outline-none"
-          aria-label="Navigate to overview"
+          aria-label="Navigate to home"
         >
           {profile.fullName}
         </button>

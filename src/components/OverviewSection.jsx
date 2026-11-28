@@ -1,7 +1,5 @@
 import React from 'react';
 import {
-  ArrowRight,
-  Mail,
   Award,
   GraduationCap,
   Brain,
@@ -11,7 +9,7 @@ import {
   Sparkles,
   FolderGit2,
 } from 'lucide-react';
-import { RippleButton } from '@/components/ui/ripple-button';
+import { GithubIcon, LinkedinIcon, FacebookIcon } from './Icons';
 
 const iconMap = {
   Award,
@@ -44,67 +42,78 @@ function renderStatIcon(iconName, id) {
   }
 }
 
-export default function OverviewSection({ profile, onNavigate }) {
+export default function OverviewSection({ profile }) {
   const stats = profile?.hero?.stats || [];
+  const summary = profile?.about?.summary || profile?.about?.paragraphs?.[0];
+  const socialLinks = [
+    {
+      id: 'github',
+      label: 'GitHub',
+      href: profile?.socials?.find((s) => s.id === 'github')?.href || 'https://github.com/adriansgrrx',
+      Icon: GithubIcon,
+    },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      href:
+        profile?.socials?.find((s) => s.id === 'linkedin')?.href ||
+        'https://www.linkedin.com/in/adrian-esguerra-44a899189/',
+      Icon: LinkedinIcon,
+    },
+    {
+      id: 'facebook',
+      label: 'Facebook',
+      href: profile?.socials?.find((s) => s.id === 'facebook')?.href || 'https://www.facebook.com/',
+      Icon: FacebookIcon,
+    },
+  ];
 
   return (
-    <section id="overview" className="scroll-mt-12 border-b border-white/10 pb-12 pt-6">
-      {/* <div className="text-xs tracking-widest uppercase text-neutral-500 font-mono mb-8">
-        <span>00 / OVERVIEW</span>
-      </div> */}
-
-      {/* Hero Layout: Side-by-side avatar, name, and short description on both mobile and desktop */}
-      <div className="flex flex-row items-start gap-3.5 sm:gap-6 md:gap-8">
+    <section id="home" className="scroll-mt-12 border-b border-white/10 pb-12 pt-4 sm:pt-6">
+      {/* First Row: Full-width transparent avatar on mobile, tall side-by-side avatar + short bio on desktop */}
+      <div className="flex flex-col sm:flex-row items-start gap-5 sm:gap-7 md:gap-8">
         {/* Avatar */}
-        <div className="relative shrink-0">
+        <div className="relative w-full sm:w-auto shrink-0">
           <img
             src={profile.hero.avatar}
             alt={`${profile.fullName}, ${profile.roleTitle}`}
-            width={256}
-            height={256}
+            width={500}
+            height={500}
             fetchPriority="high"
             decoding="async"
-            className="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-2xl object-cover border border-white/15 bg-[#1e1f20]"
+            className="w-full aspect-square sm:w-48 sm:h-48 md:w-56 md:h-56 object-contain"
           />
         </div>
 
-        {/* Hero Narrative */}
-        <div className="space-y-1 sm:space-y-2 flex-1 min-w-0">
-          <h1 className="text-xl sm:text-3xl md:text-4xl font-medium text-white tracking-tight leading-tight">
+        {/* Hero Narrative + Summarized About Description + Social Links */}
+        <div className="space-y-6 flex-1 min-w-0">
+          <h1 className="text-4xl sm:text-3xl md:text-4xl font-medium text-white tracking-tight leading-tight">
             {profile.fullName}
           </h1>
 
-          <p className="text-xs sm:text-sm md:text-base text-neutral-300 leading-relaxed font-normal">
-            {profile.hero.tagline}
-          </p>
+          {summary && (
+            <p className="text-sm sm:text-[15px] text-neutral-300 leading-relaxed font-normal">
+              {summary}
+            </p>
+          )}
+
+          {/* Social Links */}
+          <div className="flex flex-wrap items-center justify-start gap-5 pt-2">
+            {socialLinks.map(({ id, label, href, Icon }) => (
+              <a
+                key={id}
+                href={href}
+                target="_blank"
+                rel="me noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono text-neutral-300 hover:text-[#a8c7fa] underline underline-offset-4 decoration-white/30 hover:decoration-[#a8c7fa] transition-colors"
+                aria-label={label}
+              >
+                <Icon className="w-3.5 h-3.5 text-[#a8c7fa] shrink-0" />
+                <span>{label}</span>
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
-
-      {/* Action Triggers - standard sizing aligned to start */}
-      <div className="flex flex-wrap items-center justify-start gap-2.5 sm:gap-3 pt-4 sm:pt-6">
-        <RippleButton
-          type="button"
-          onClick={() => onNavigate('projects')}
-          rippleColor="#0a315b"
-          className="inline-flex px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full border-0 bg-[#a8c7fa] hover:bg-[#d3e2ff] text-[#0a315b] font-medium text-xs sm:text-sm transition-colors"
-        >
-          <span className="inline-flex items-center justify-center gap-1.5 sm:gap-2">
-            <span>View Projects</span>
-            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-          </span>
-        </RippleButton>
-
-        <RippleButton
-          type="button"
-          onClick={() => onNavigate('contact')}
-          rippleColor="#a8c7fa"
-          className="inline-flex px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#1e1f20] hover:bg-[#282a2c] border border-white/10 text-white text-xs sm:text-sm font-medium transition-colors"
-        >
-          <span className="inline-flex items-center justify-center gap-1.5 sm:gap-2">
-            <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-neutral-300 shrink-0" />
-            <span>Get in Touch</span>
-          </span>
-        </RippleButton>
       </div>
 
       {/* Dynamic Divider-Separated Stats Bar */}

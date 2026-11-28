@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Sidebar from './components/Sidebar';
 import MobileNavbar from './components/MobileNavbar';
 import OverviewSection from './components/OverviewSection';
-import AboutSection from './components/AboutSection';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import ExperienceSection from './components/ExperienceSection';
@@ -31,7 +30,7 @@ import {
 } from './utils/projectRoutes';
 
 export default function App({ initialProjectSlug = null }) {
-  const [activeSection, setActiveSection] = useState('overview');
+  const [activeSection, setActiveSection] = useState('home');
   const [selectedProject, setSelectedProject] = useState(() => getProjectBySlug(initialProjectSlug));
   const [showTopBlur, setShowTopBlur] = useState(false);
 
@@ -69,7 +68,7 @@ export default function App({ initialProjectSlug = null }) {
     const handleScroll = () => {
       setShowTopBlur(window.scrollY > 16);
 
-      const sectionIds = ['overview', 'about', 'projects', 'skills', 'experience', 'achievements', 'contact'];
+      const sectionIds = ['home', 'projects', 'skills', 'experience', 'achievements', 'contact'];
       const scrollPosition = window.scrollY + 160;
 
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -92,7 +91,7 @@ export default function App({ initialProjectSlug = null }) {
 
   const handleNavigate = (id) => {
     setActiveSection(id);
-    if (id === 'overview') {
+    if (id === 'home' || id === 'overview') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -135,7 +134,6 @@ export default function App({ initialProjectSlug = null }) {
         <main className="relative flex-1 w-full lg:pl-[260px] xl:pl-[280px] min-h-screen py-10 sm:py-16 px-4 sm:px-10 lg:px-12 flex justify-center">
           <div className="w-full max-w-[760px] space-y-14 sm:space-y-20">
             <OverviewSection profile={profileData} onNavigate={handleNavigate} />
-            <AboutSection about={profileData.about} />
             <ProjectsSection
               projects={projectsData}
               projectTypes={projectTypes}
