@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, CheckCircle2, Award, Calendar, Lock, Unlock, ExternalLink } from 'lucide-react';
 import { GithubIcon } from './Icons';
+import { RippleButton } from '@/components/ui/ripple-button';
 
 const getDemoUrl = (project) => {
   if (!project) return null;
@@ -46,13 +47,17 @@ export default function ProjectModal({ project, onClose }) {
               </span>
             )}
           </div>
-          <button
+          <RippleButton
+            type="button"
             onClick={onClose}
-            className="p-1 rounded text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            rippleColor="#ffffff"
+            className="p-1 rounded border-0 bg-transparent text-neutral-400 hover:text-white hover:bg-white/10 transition-colors shrink-0"
             aria-label="Close modal"
           >
-            <X className="w-4 h-4" />
-          </button>
+            <span className="flex items-center justify-center">
+              <X className="w-4 h-4" />
+            </span>
+          </RippleButton>
         </div>
 
         {/* Modal Scroll Content */}
@@ -168,12 +173,14 @@ export default function ProjectModal({ project, onClose }) {
                 <span>View Code</span>
               </a>
             )}
-            <button
+            <RippleButton
+              type="button"
               onClick={onClose}
-              className="px-3.5 py-1.5 rounded bg-white/10 hover:bg-white/15 text-neutral-200 hover:text-white text-xs font-mono transition-colors cursor-pointer"
+              rippleColor="#ffffff"
+              className="px-3.5 py-1.5 rounded border-0 bg-white/10 hover:bg-white/15 text-neutral-200 hover:text-white text-xs font-mono transition-colors"
             >
               Close
-            </button>
+            </RippleButton>
           </div>
         </div>
       </div>

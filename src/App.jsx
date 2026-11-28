@@ -9,6 +9,8 @@ import ExperienceSection from './components/ExperienceSection';
 import AchievementsSection from './components/AchievementsSection';
 import ContactSection from './components/ContactSection';
 import ProjectModal from './components/ProjectModal';
+import { ProgressiveBlur } from '@/components/ui/progressive-blur';
+import { DotPattern } from '@/components/ui/dot-pattern';
 
 import {
   profileData,
@@ -93,12 +95,27 @@ export default function App({ initialProjectSlug = null }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#131314] text-[#e5e2e3] font-sans antialiased">
+    <div className="relative min-h-screen bg-[#131314] text-[#e5e2e3] font-sans antialiased">
+      {/* Viewport-pinned DotPattern background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      >
+        <DotPattern
+          width={22}
+          height={22}
+          cx={1}
+          cy={1}
+          cr={1}
+          className="text-white/[0.09]"
+        />
+      </div>
+
       {/* Mobile Sticky Header */}
       <MobileNavbar profile={profileData} onNavigate={handleNavigate} />
 
       {/* Split-Screen Shell: Fixed 20% Sidebar, 80% Main Canvas */}
-      <div className="flex min-h-screen w-full bg-[#131314]">
+      <div className="relative z-10 flex min-h-screen w-full">
         {/* Left Fixed Sidebar (20% width on Desktop, hidden on mobile) */}
         <Sidebar
           profile={profileData}
@@ -107,7 +124,7 @@ export default function App({ initialProjectSlug = null }) {
         />
 
         {/* Right Scrollable Editorial Content Canvas (80% portion on Desktop, centered container with large margins) */}
-        <main className="flex-1 w-full lg:pl-[260px] xl:pl-[280px] min-h-screen py-10 sm:py-16 px-4 sm:px-10 lg:px-12 flex justify-center">
+        <main className="relative flex-1 w-full lg:pl-[260px] xl:pl-[280px] min-h-screen py-10 sm:py-16 px-4 sm:px-10 lg:px-12 flex justify-center">
           <div className="w-full max-w-[760px] space-y-14 sm:space-y-20">
             <OverviewSection profile={profileData} onNavigate={handleNavigate} />
             <AboutSection about={profileData.about} />
@@ -128,6 +145,15 @@ export default function App({ initialProjectSlug = null }) {
             <ContactSection contact={profileData.contact} />
           </div>
         </main>
+      </div>
+
+      {/* Viewport-pinned Progressive Blur scoped to the scrollable main canvas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-14 lg:top-0 lg:left-[260px] xl:left-[280px] bottom-0 z-20"
+      >
+        <ProgressiveBlur position="top" height="72px" />
+        <ProgressiveBlur position="bottom" height="96px" />
       </div>
 
       {/* Detail Modal */}

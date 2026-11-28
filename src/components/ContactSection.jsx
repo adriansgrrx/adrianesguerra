@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, Loader2, Mail } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { RippleButton } from '@/components/ui/ripple-button';
 
 export default function ContactSection({ contact }) {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
@@ -189,23 +190,26 @@ export default function ContactSection({ contact }) {
                 Responses typically within 24 business hours.
               </span>
 
-              <button
+              <RippleButton
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2 rounded-full bg-[#a8c7fa] hover:bg-[#d3e2ff] text-[#0a315b] font-medium text-xs sm:text-sm transition-colors cursor-pointer disabled:opacity-50"
+                rippleColor="#0a315b"
+                className="w-full sm:w-auto inline-flex px-6 py-2 rounded-full border-0 bg-[#a8c7fa] hover:bg-[#d3e2ff] text-[#0a315b] font-medium text-xs sm:text-sm transition-colors disabled:opacity-50"
               >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>Sending...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Send Message</span>
-                    <Send className="w-3.5 h-3.5" />
-                  </>
-                )}
-              </button>
+                <span className="inline-flex items-center justify-center gap-2">
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Send Message</span>
+                      <Send className="w-3.5 h-3.5" />
+                    </>
+                  )}
+                </span>
+              </RippleButton>
             </div>
 
             {submitted && (

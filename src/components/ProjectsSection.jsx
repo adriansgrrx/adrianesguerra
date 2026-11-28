@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { RippleButton } from '@/components/ui/ripple-button';
 
 // Utility to detect and extract valid demo URLs (excluding placeholders like '#' or empty strings)
 const getDemoUrl = (project) => {
@@ -33,20 +34,22 @@ export default function ProjectsSection({ projects, projectTypes, onSelectProjec
         {/* Filter Pills: inlined on sm and up, wrapping or scrollable on mobile */}
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
           {projectTypes.map((type) => (
-            <button
+            <RippleButton
               key={type}
+              type="button"
+              rippleColor="#a8c7fa"
               onClick={() => {
                 setSelectedType(type);
                 setShowAll(false);
               }}
-              className={`px-3 py-1 rounded-full text-xs font-mono transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`inline-flex px-3 py-1 rounded-full border-0 text-xs font-mono transition-colors duration-150 whitespace-nowrap shrink-0 ${
                 selectedType === type
                   ? 'bg-[#282a2c] text-[#a8c7fa] font-medium'
-                  : 'text-neutral-400 hover:text-white hover:bg-[#1e1f20]'
+                  : 'bg-transparent text-neutral-400 hover:text-white hover:bg-[#1e1f20]'
               }`}
             >
               {type}
-            </button>
+            </RippleButton>
           ))}
         </div>
       </div>
@@ -128,17 +131,21 @@ export default function ProjectsSection({ projects, projectTypes, onSelectProjec
 
       {filteredProjects.length > 3 && (
         <div className="pt-8 flex justify-center">
-          <button
+          <RippleButton
+            type="button"
+            rippleColor="#a8c7fa"
             onClick={() => setShowAll((prev) => !prev)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono text-neutral-300 hover:text-white bg-[#1e1f20] hover:bg-[#282a2c] border border-white/10 hover:border-white/20 transition-all duration-150 cursor-pointer shadow-sm group"
+            className="inline-flex px-4 py-2 rounded-full text-xs font-mono text-neutral-300 hover:text-white bg-[#1e1f20] hover:bg-[#282a2c] border border-white/10 hover:border-white/20 transition-all duration-150 shadow-sm group"
           >
-            <span>{showAll ? 'See less' : 'See more'}</span>
-            {showAll ? (
-              <ChevronUp className="w-3.5 h-3.5 text-neutral-400 group-hover:text-white transition-colors" />
-            ) : (
-              <ChevronDown className="w-3.5 h-3.5 text-neutral-400 group-hover:text-white transition-colors" />
-            )}
-          </button>
+            <span className="inline-flex items-center gap-2">
+              <span>{showAll ? 'See less' : 'See more'}</span>
+              {showAll ? (
+                <ChevronUp className="w-3.5 h-3.5 text-neutral-400 group-hover:text-white transition-colors" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5 text-neutral-400 group-hover:text-white transition-colors" />
+              )}
+            </span>
+          </RippleButton>
         </div>
       )}
     </section>

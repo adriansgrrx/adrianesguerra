@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUp } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { RippleButton } from '@/components/ui/ripple-button';
 
 const currentYear = new Date().getFullYear();
 
@@ -68,29 +69,36 @@ export default function MobileNavbar({ profile, onNavigate }) {
     <>
       <header className="lg:hidden sticky top-0 z-50 h-14 bg-[#131314]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 flex items-center justify-between select-none">
         {/* Left: Hamburger Button */}
-        <button
+        <RippleButton
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="p-2 rounded-lg bg-[#1e1f20] hover:bg-[#282a2c] text-neutral-300 hover:text-white cursor-pointer transition-colors"
+          rippleColor="#a8c7fa"
+          className="p-2 rounded-lg border-0 bg-[#1e1f20] hover:bg-[#282a2c] text-neutral-300 hover:text-white transition-colors"
           aria-label="Toggle Navigation Menu"
         >
-          {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+          <span className="flex items-center justify-center">
+            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </span>
+        </RippleButton>
 
 
         {/* Right: Contact Button */}
-        <button
+        <RippleButton
+          type="button"
           onClick={() => handleLinkClick('contact')}
-          className="px-4 py-1.5 rounded-full bg-[#a8c7fa] hover:bg-[#d3e2ff] text-[#0a315b] text-xs font-medium cursor-pointer transition-colors"
+          rippleColor="#0a315b"
+          className="px-4 py-1.5 rounded-full border-0 bg-[#a8c7fa] hover:bg-[#d3e2ff] text-[#0a315b] text-xs font-medium transition-colors"
         >
           Contact
-        </button>
+        </RippleButton>
       </header>
 
       {/* Floating Back to Top Button (Mobile view only) */}
-      <button
+      <RippleButton
         type="button"
         onClick={scrollToTop}
-        className={`lg:hidden fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#1e1f20]/90 hover:bg-[#282a2c] active:scale-95 text-[#a8c7fa] border border-white/15 backdrop-blur-md shadow-lg shadow-black/50 transition-all duration-300 cursor-pointer flex items-center justify-center ${
+        rippleColor="#a8c7fa"
+        className={`lg:hidden fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#1e1f20]/90 hover:bg-[#282a2c] active:scale-95 text-[#a8c7fa] border border-white/15 backdrop-blur-md shadow-lg shadow-black/50 transition-all duration-300 flex items-center justify-center ${
           showBackToTop && !isOpen
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 translate-y-4 pointer-events-none'
@@ -98,8 +106,10 @@ export default function MobileNavbar({ profile, onNavigate }) {
         aria-label="Back to top"
         title="Back to top"
       >
-        <ArrowUp className="w-4 h-4" />
-      </button>
+        <span className="flex items-center justify-center">
+          <ArrowUp className="w-4 h-4" />
+        </span>
+      </RippleButton>
 
       {/* Fullscreen Mobile Dropdown */}
       {isOpen && (
@@ -119,16 +129,20 @@ export default function MobileNavbar({ profile, onNavigate }) {
           {/* Footer Area: Copy Email & Text Links (same as Sidebar.jsx) */}
           <div className="pt-6 border-t border-white/10 space-y-4 mt-6">
             {/* Interactive Copy Email */}
-            <button
+            <RippleButton
+              type="button"
               onClick={handleCopyEmail}
-              className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#1e1f20] hover:bg-[#282a2c] border border-white/5 text-xs sm:text-sm text-neutral-300 hover:text-white transition-all cursor-pointer"
+              rippleColor="#a8c7fa"
+              className="w-full px-4 py-3 rounded-xl bg-[#1e1f20] hover:bg-[#282a2c] border border-white/5 text-xs sm:text-sm text-neutral-300 hover:text-white transition-all text-left"
               title="Click to copy email address"
             >
-              <span className="truncate font-mono">{profile.contact.email}</span>
-              <span className="font-mono text-xs text-neutral-400 shrink-0 ml-2">
-                {copied ? <span className="text-emerald-400">Copied</span> : 'Copy'}
+              <span className="flex w-full items-center justify-between">
+                <span className="truncate font-mono">{profile.contact.email}</span>
+                <span className="font-mono text-xs text-neutral-400 shrink-0 ml-2">
+                  {copied ? <span className="text-emerald-400">Copied</span> : 'Copy'}
+                </span>
               </span>
-            </button>
+            </RippleButton>
 
             {/* Text Links */}
             <div className="flex items-center justify-between text-xs sm:text-sm text-neutral-400 pt-1">

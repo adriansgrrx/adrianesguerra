@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
+import { RippleButton } from '@/components/ui/ripple-button';
 
 const navItems = [
   { id: 'overview', label: 'Overview' },
@@ -79,16 +80,20 @@ export default function Sidebar({ profile, activeSection, onNavigate }) {
       {/* Footer Area: Copy Email & Text Links */}
       <div className="pt-6 border-t border-white/10 space-y-3 mt-6 lg:mt-0">
         {/* Interactive Copy Email */}
-        <button
+        <RippleButton
+          type="button"
           onClick={handleCopyEmail}
-          className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#1e1f20] hover:bg-[#282a2c] border border-white/5 text-xs text-neutral-300 hover:text-white transition-all cursor-pointer"
+          rippleColor="#a8c7fa"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-[#1e1f20] hover:bg-[#282a2c] border border-white/5 text-xs text-neutral-300 hover:text-white transition-all text-left"
           title="Click to copy email address"
         >
-          <span className="truncate font-mono">{profile.contact.email}</span>
-          <span className="font-mono text-[11px] text-neutral-400 shrink-0 ml-2">
-            {copied ? <span className="text-emerald-400">Copied</span> : 'Copy'}
+          <span className="flex w-full items-center justify-between">
+            <span className="truncate font-mono">{profile.contact.email}</span>
+            <span className="font-mono text-[11px] text-neutral-400 shrink-0 ml-2">
+              {copied ? <span className="text-emerald-400">Copied</span> : 'Copy'}
+            </span>
           </span>
-        </button>
+        </RippleButton>
 
         {/* Text Links */}
         <div className="flex items-center justify-between text-xs text-neutral-400 pt-1">

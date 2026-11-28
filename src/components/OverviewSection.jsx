@@ -11,6 +11,7 @@ import {
   Sparkles,
   FolderGit2,
 } from 'lucide-react';
+import { RippleButton } from '@/components/ui/ripple-button';
 
 const iconMap = {
   Award,
@@ -81,23 +82,29 @@ export default function OverviewSection({ profile, onNavigate }) {
 
       {/* Action Triggers - standard sizing aligned to start */}
       <div className="flex flex-wrap items-center justify-start gap-2.5 sm:gap-3 pt-4 sm:pt-6">
-        <button
+        <RippleButton
           type="button"
           onClick={() => onNavigate('projects')}
-          className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#a8c7fa] hover:bg-[#d3e2ff] text-[#0a315b] font-medium text-xs sm:text-sm transition-colors cursor-pointer"
+          rippleColor="#0a315b"
+          className="inline-flex px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full border-0 bg-[#a8c7fa] hover:bg-[#d3e2ff] text-[#0a315b] font-medium text-xs sm:text-sm transition-colors"
         >
-          <span>View Projects</span>
-          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-        </button>
+          <span className="inline-flex items-center justify-center gap-1.5 sm:gap-2">
+            <span>View Projects</span>
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          </span>
+        </RippleButton>
 
-        <button
+        <RippleButton
           type="button"
           onClick={() => onNavigate('contact')}
-          className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#1e1f20] hover:bg-[#282a2c] border border-white/10 text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+          rippleColor="#a8c7fa"
+          className="inline-flex px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#1e1f20] hover:bg-[#282a2c] border border-white/10 text-white text-xs sm:text-sm font-medium transition-colors"
         >
-          <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-neutral-300 shrink-0" />
-          <span>Get in Touch</span>
-        </button>
+          <span className="inline-flex items-center justify-center gap-1.5 sm:gap-2">
+            <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-neutral-300 shrink-0" />
+            <span>Get in Touch</span>
+          </span>
+        </RippleButton>
       </div>
 
       {/* Dynamic Divider-Separated Stats Bar */}

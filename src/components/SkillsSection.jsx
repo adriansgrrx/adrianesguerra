@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { RippleButton } from '@/components/ui/ripple-button';
 
 export default function SkillsSection({ skillCategories, proficiencyLevels }) {
   const [selectedProficiency, setSelectedProficiency] = useState('All');
@@ -13,17 +14,19 @@ export default function SkillsSection({ skillCategories, proficiencyLevels }) {
         {/* Proficiency Filter */}
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
           {proficiencyLevels.map((level) => (
-            <button
+            <RippleButton
               key={level}
+              type="button"
+              rippleColor="#a8c7fa"
               onClick={() => setSelectedProficiency(level)}
-              className={`px-3 py-1 rounded-full text-xs font-mono transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`inline-flex px-3 py-1 rounded-full border-0 text-xs font-mono transition-colors duration-150 whitespace-nowrap shrink-0 ${
                 selectedProficiency === level
                   ? 'bg-[#282a2c] text-[#a8c7fa] font-medium'
-                  : 'text-neutral-400 hover:text-white hover:bg-[#1e1f20]'
+                  : 'bg-transparent text-neutral-400 hover:text-white hover:bg-[#1e1f20]'
               }`}
             >
               {level}
-            </button>
+            </RippleButton>
           ))}
         </div>
       </div>
