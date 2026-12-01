@@ -197,7 +197,6 @@ export const skillCategories = [
     name: "Database",
     skills: [
       { name: "MongoDB" },
-      { name: "MongoDB Atlas" },
       { name: "Mongoose" },
       { name: "PostgreSQL" },
       { name: "MySQL" },
@@ -219,8 +218,6 @@ export const skillCategories = [
       { name: "Git" },
       { name: "GitHub" },
       { name: "CI/CD" },
-      { name: "Figma" },
-      { name: "Agile (Scrum)" },
     ],
   },
   {
