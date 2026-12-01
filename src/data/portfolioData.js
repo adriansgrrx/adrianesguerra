@@ -1,70 +1,3 @@
-export const profileData = {
-  fullName: "Adrian Esguerra",
-  roleTitle: "Computer Engineer",
-  hero: {
-    avatar: "/avatar.png",
-    stats: [
-      {
-        id: "award",
-        value: "AppCon '24",
-        label: "Most Creative Award",
-        detail: "National Tech Winner",
-        icon: "Award",
-        accent: "#a8c7fa",
-      },
-      {
-        id: "vertiv-award",
-        value: "2 Spotlight Awards",
-        label: "Ivy: MDM GenAI Chat Agent",
-        detail: "CI & Innovation Award",
-        icon: "Award",
-        accent: "#a8c7fa",
-      },
-      {
-        id: "projects",
-        value: "6 Projects",
-        label: "Featured Works",
-        detail: "AI, Web & Mobile",
-        icon: "Code2",
-        accent: "#d0bcff",
-      },
-    ],
-  },
-  about: {
-    summary:
-      "Computer Engineer building practical AI, data automation, and full-stack software — spanning GenAI chat agents and master data at Vertiv, analytics automation at General Motors, Flutter apps at 8Box Solutions, and award-winning computer vision projects.",
-  },
-  contact: {
-    heading: "Drop me a message",
-    subheading:
-      "Excited to bring my skills to a forward-thinking team and open to opportunities in AI, data analytics, and software engineering.",
-    email: "adrianr.esguerra@gmail.com",
-    phone: "(+63) 938 557 9510",
-    phoneHref: "tel:+639385579510",
-    location: "Taguig City, NCR",
-    workPreference: "Open to on-site, hybrid, and remote opportunities",
-  },
-  socials: [
-    {
-      id: "github",
-      href: "https://github.com/adriansgrrx",
-    },
-    {
-      id: "linkedin",
-      href: "https://www.linkedin.com/in/adrian-esguerra-44a899189/",
-    },
-    {
-      id: "facebook",
-      href: "https://www.facebook.com/adriansgrrx/",
-    },
-  ],
-  seo: {
-    title: "Adrian Esguerra",
-    description:
-      "Adrian Esguerra is a Computer Engineer, Software Developer, and PUP graduate—an AI enthusiast building practical AI, data, and full-stack software.",
-  },
-};
-
 export const projectsData = [
   {
     id: 1,
@@ -153,6 +86,73 @@ export const projectsData = [
   },
 ];
 
+export const profileData = {
+  fullName: "Adrian Esguerra",
+  roleTitle: "Computer Engineer",
+  hero: {
+    avatar: "/avatar.png",
+    stats: [
+      {
+        id: "award",
+        value: "AppCon '24",
+        label: "Most Creative Award",
+        detail: "National Tech Awardee",
+        icon: "Award",
+        accent: "#a8c7fa",
+      },
+      {
+        id: "vertiv-award",
+        value: "2 Spotlight Awards",
+        label: "Ivy: MDM GenAI Chat Agent",
+        detail: "CI & Innovation Award",
+        icon: "Award",
+        accent: "#a8c7fa",
+      },
+      {
+        id: "projects",
+        value: `${projectsData.length} ${projectsData.length === 1 ? "Project" : "Projects"}`,
+        label: "Featured Works",
+        detail: "AI, Web & Mobile",
+        icon: "Code2",
+        accent: "#d0bcff",
+      },
+    ],
+  },
+  about: {
+    summary:
+      "Computer Engineer building practical AI, data automation, and full-stack software — spanning GenAI chat agents and master data at Vertiv, analytics automation at General Motors, Flutter apps at 8Box Solutions, and award-winning computer vision projects.",
+  },
+  contact: {
+    heading: "Drop me a message",
+    subheading:
+      "Excited to bring my skills to a forward-thinking team and open to opportunities in AI, data analytics, and software engineering.",
+    email: "adrianr.esguerra@gmail.com",
+    phone: "(+63) 938 557 9510",
+    phoneHref: "tel:+639385579510",
+    location: "Taguig City, NCR",
+    workPreference: "Open to on-site, hybrid, and remote opportunities",
+  },
+  socials: [
+    {
+      id: "github",
+      href: "https://github.com/adriansgrrx",
+    },
+    {
+      id: "linkedin",
+      href: "https://www.linkedin.com/in/adrian-esguerra-44a899189/",
+    },
+    {
+      id: "facebook",
+      href: "https://www.facebook.com/adriansgrrx/",
+    },
+  ],
+  seo: {
+    title: "Adrian Esguerra",
+    description:
+      "Adrian Esguerra is a Computer Engineer, Software Developer, and PUP graduate—an AI enthusiast building practical AI, data, and full-stack software.",
+  },
+};
+
 export const projectTypes = [
   "All",
   "Mobile App",
@@ -166,27 +166,61 @@ export const skillCategories = [
     id: "frontend",
     name: "Frontend",
     skills: [
-      { name: "React.js" },
+      { name: "React" },
+      { name: "TypeScript" },
       { name: "JavaScript" },
       { name: "HTML5" },
       { name: "CSS3" },
+      { name: "Vite" },
       { name: "Tailwind CSS" },
       { name: "shadcn/ui" },
-      { name: "Vite" },
+      { name: "Radix UI" },
+      { name: "Zustand" },
+      { name: "React Router" },
     ],
   },
   {
-    id: "backend-databases",
-    name: "Backend & Databases",
+    id: "backend",
+    name: "Backend",
     skills: [
       { name: "Node.js" },
       { name: "Express.js" },
       { name: "Python" },
-      { name: "RESTful APIs" },
+      { name: "REST APIs" },
+      { name: "Zod" },
+      { name: "Multer" },
+      { name: "JWT Authentication" },
+    ],
+  },
+  {
+    id: "database",
+    name: "Database",
+    skills: [
+      { name: "MongoDB" },
+      { name: "MongoDB Atlas" },
+      { name: "Mongoose" },
       { name: "PostgreSQL" },
       { name: "MySQL" },
-      { name: "MongoDB" },
       { name: "Firebase" },
+    ],
+  },
+  {
+    id: "cloud-devops-security",
+    name: "Cloud, DevOps & Security",
+    skills: [
+      { name: "Cloudflare Workers" },
+      { name: "Cloudflare DNS" },
+      { name: "Cloudflare Turnstile" },
+      { name: "Render" },
+      { name: "Cloudinary" },
+      { name: "Resend" },
+      { name: "Wrangler" },
+      { name: "Azure" },
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "CI/CD" },
+      { name: "Figma" },
+      { name: "Agile (Scrum)" },
     ],
   },
   {
@@ -201,18 +235,6 @@ export const skillCategories = [
       { name: "TensorFlow" },
       { name: "PyTorch" },
       { name: "LangChain" },
-    ],
-  },
-  {
-    id: "cloud-tools",
-    name: "Cloud & Dev Tools",
-    skills: [
-      { name: "Git" },
-      { name: "GitHub" },
-      { name: "Figma" },
-      { name: "Azure" },
-      { name: "CI/CD" },
-      { name: "Agile (Scrum)" },
     ],
   },
 ];
