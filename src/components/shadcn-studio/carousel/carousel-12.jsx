@@ -173,8 +173,11 @@ const RadialCarousel = ({ projects = [] }) => {
                 {/* Background image (falls back to placeholder until project images are added) */}
                 <img
                   src={project.image || PLACEHOLDER_IMAGE}
-                  alt=""
-                  aria-hidden="true"
+                  alt={`${project.title}${project.subtitle ? ` – ${project.subtitle}` : ''}`}
+                  width={276}
+                  height={320}
+                  loading="lazy"
+                  decoding="async"
                   draggable={false}
                   onError={(e) => {
                     if (!e.currentTarget.src.endsWith(PLACEHOLDER_IMAGE)) {

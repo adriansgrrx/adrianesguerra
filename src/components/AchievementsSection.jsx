@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { RippleButton } from '@/components/ui/ripple-button';
 
 export default function AchievementsSection({ achievements, achievementTypes }) {
@@ -11,8 +11,6 @@ export default function AchievementsSection({ achievements, achievementTypes }) 
   const filteredAchievements = selectedType === 'All'
     ? achievements
     : achievements.filter((a) => a.type === selectedType);
-
-  const visibleAchievements = showAll ? filteredAchievements : filteredAchievements.slice(0, 3);
 
   const toggleExpand = (id) => {
     setExpandedId(prev => prev === id ? null : id);
@@ -50,12 +48,13 @@ export default function AchievementsSection({ achievements, achievementTypes }) 
 
       {/* Clean Editorial List Separated by Hairline Dividers */}
       <ul className="space-y-1">
-        {visibleAchievements.map((item) => {
+        {filteredAchievements.map((item, idx) => {
           const isExpanded = expandedId === item.id;
+          const isHidden = !showAll && idx >= 3;
           return (
             <li
               key={item.id}
-              className="border-b border-white/5 py-3 transition-colors cursor-pointer group"
+              className={`border-b border-white/5 py-3 transition-colors cursor-pointer group ${isHidden ? 'hidden' : ''}`}
               onClick={() => toggleExpand(item.id)}
             >
               <div className="flex items-start justify-between gap-4">
@@ -94,42 +93,39 @@ export default function AchievementsSection({ achievements, achievementTypes }) 
                 </div>
               </div>
 
-              {/* Expandable Details */}
-              <AnimatePresence initial={false}>
-                {isExpanded && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <div className="pt-3 pb-2 space-y-2.5 text-xs text-neutral-300">
-                      {item.expandedDescription && (
-                        <p className="leading-relaxed font-normal text-neutral-400">
-                          {item.expandedDescription}
-                        </p>
-                      )}
-                      {item.details && (
-                        <ul className="space-y-1 text-neutral-400 pl-2 border-l border-white/10 my-2">
-                          {item.details.map((d, i) => (
-                            <li key={i}>• {d}</li>
-                          ))}
-                        </ul>
-                      )}
-                      {item.technologies && (
-                        <div className="flex flex-wrap gap-1 pt-1">
-                          {item.technologies.map((t, i) => (
-                            <span key={i} className="px-2 py-0.5 rounded bg-white/5 text-[11px] font-mono text-neutral-400">
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Expandable Details (kept in DOM for SEO crawlability) */}
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                  isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
+                aria-hidden={!isExpanded}
+              >
+                <div className="overflow-hidden">
+                  <div className="pt-3 pb-2 space-y-2.5 text-xs text-neutral-300">
+                    {item.expandedDescription && (
+                      <p className="leading-relaxed font-normal text-neutral-400">
+                        {item.expandedDescription}
+                      </p>
+                    )}
+                    {item.details && (
+                      <ul className="space-y-1 text-neutral-400 pl-2 border-l border-white/10 my-2">
+                        {item.details.map((d, i) => (
+                          <li key={i}>• {d}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {item.technologies && (
+                      <div className="flex flex-wrap gap-1 pt-1">
+                        {item.technologies.map((t, i) => (
+                          <span key={i} className="px-2 py-0.5 rounded bg-white/5 text-[11px] font-mono text-neutral-400">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
             </li>
           );
         })}

@@ -138,8 +138,10 @@ export default function ContactSection({ contact }) {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-mono text-neutral-400 block">Your Name</label>
+                <label htmlFor="contact-name" className="text-xs font-mono text-neutral-400 block">Your Name</label>
                 <input
+                  id="contact-name"
+                  name="name"
                   type="text"
                   required
                   placeholder="e.g. Marie Curie"
@@ -150,8 +152,10 @@ export default function ContactSection({ contact }) {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-mono text-neutral-400 block">Your Email</label>
+                <label htmlFor="contact-email" className="text-xs font-mono text-neutral-400 block">Your Email</label>
                 <input
+                  id="contact-email"
+                  name="email"
                   type="email"
                   required
                   placeholder="e.g. marie@domain.com"
@@ -163,8 +167,10 @@ export default function ContactSection({ contact }) {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-mono text-neutral-400 block">Subject</label>
+              <label htmlFor="contact-subject" className="text-xs font-mono text-neutral-400 block">Subject</label>
               <input
+                id="contact-subject"
+                name="subject"
                 type="text"
                 placeholder="Collaboration, Project or Opportunity"
                 value={formData.subject}
@@ -174,8 +180,10 @@ export default function ContactSection({ contact }) {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-mono text-neutral-400 block">Message</label>
+              <label htmlFor="contact-message" className="text-xs font-mono text-neutral-400 block">Message</label>
               <textarea
+                id="contact-message"
+                name="message"
                 required
                 rows={4}
                 placeholder="Share your ideas, project details, or inquiry..."

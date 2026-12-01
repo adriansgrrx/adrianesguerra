@@ -1,5 +1,30 @@
 export const projectsData = [
   {
+    id: 20,
+    slug: "online-store",
+    title: "Online Store",
+    subtitle: "White-Label E-Commerce Storefront & Admin",
+    description:
+      "White-label e-commerce platform for Philippine SMBs with guest delivery checkout, atomic live stock tracking, a mobile-ready admin portal, CMS controls, and automated order emails.",
+    image: "/Featured/OnlineStore/online-store-main.png",
+    demoUrl: "https://growth.adrianesguerra.site/",
+    githubUrl: "#",
+    type: "Web App",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Zustand",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Cloudinary",
+      "Resend",
+      "Cloudflare Turnstile",
+    ],
+  },
+  {
     id: 1,
     slug: "snaptrash",
     title: "SnapTrash",
@@ -7,7 +32,7 @@ export const projectsData = [
     awardBadge: "AppCon '24 Most Creative Award",
     description:
       "AI-powered waste detection mobile app featuring real-time YOLOv8 classification and geolocation mapping, awarded Most Creative at AppCon 2024.",
-    image: "/Featured/SnapTrash/snaptrash-main.png",
+    image: "/Featured/SnapTrash/snaptrash-main.jpg",
     demoUrl: "https://www.facebook.com/share/1AAApwNGoX/",
     githubUrl: "#",
     type: "Mobile App",
@@ -20,7 +45,7 @@ export const projectsData = [
     subtitle: "Personal Notebook Web App",
     description:
       "A clean, minimalist personal notebook web application designed for creating, organizing, and managing personal notes with secure user authentication.",
-    image: "/Featured/LangNote/langnote-main.png",
+    image: "/Featured/LangNote/langnote-main.jpg",
     demoUrl: "https://www.mylangnote.me/",
     githubUrl: "https://github.com/adriansgrrx/LangNote",
     type: "Web App",
@@ -41,7 +66,7 @@ export const projectsData = [
     subtitle: "Celebration",
     description:
       "Interactive fullstack web application created to celebrate a birthday with a photo gallery and password-protected access.",
-    image: "/Featured/LangDays/langdays-main.png",
+    image: "/Featured/LangDays/langdays-main.jpg",
     demoUrl: "https://www.langdays.page/",
     githubUrl: "https://github.com/adriansgrrx/LangDays",
     type: "Web App",
@@ -55,7 +80,7 @@ export const projectsData = [
     awardBadge: "Undergraduate Thesis • 83% mAP",
     description:
       "YOLOv8-based computer vision system achieving 83% mAP in sorting electronic components and detecting defects with Arduino and edge accelerators.",
-    image: "/Featured/AS3D/AS3D-2.png",
+    image: "/Featured/AS3D/AS3D-2.jpg",
     demoUrl: "#",
     githubUrl: "https://github.com/adriansgrrx/EcompDetection",
     type: "AI System",
@@ -78,7 +103,7 @@ export const projectsData = [
     awardBadge: "Native Android App",
     description:
       "Native Android companion app built in Kotlin to support mothers and expectant women with intuitive navigation and maternal health tracking.",
-    image: "/Featured/GoMommy/gomommy-1.png",
+    image: "/Featured/GoMommy/gomommy-1.jpg",
     demoUrl: "#",
     githubUrl: "https://github.com/applife2023/GoMommy",
     type: "Mobile App",
@@ -120,12 +145,12 @@ export const profileData = {
   },
   about: {
     summary:
-      "Computer Engineer building practical AI, data automation, and full-stack software — spanning GenAI chat agents and master data at Vertiv, analytics automation at General Motors, Flutter apps at 8Box Solutions, and award-winning computer vision projects.",
+      "I am a computer engineer exploring agentic development and AI engineering, learning modern stacks to build practical tools that solve everyday and business challenges.",
   },
   contact: {
     heading: "Drop me a message",
     subheading:
-      "Excited to bring my skills to a forward-thinking team and open to opportunities in AI, data analytics, and software engineering.",
+      "Excited to bring my skills to a forward-thinking team and open to opportunities in AI and software engineering.",
     email: "adrianr.esguerra@gmail.com",
     phone: "(+63) 938 557 9510",
     phoneHref: "tel:+639385579510",
@@ -147,9 +172,9 @@ export const profileData = {
     },
   ],
   seo: {
-    title: "Adrian Esguerra",
+    title: "Adrian Esguerra – Computer Engineer",
     description:
-      "Adrian Esguerra is a Computer Engineer, Software Developer, and PUP graduate—an AI enthusiast building practical AI, data, and full-stack software.",
+      "Adrian Esguerra is a computer engineer exploring agentic development and AI engineering, learning modern stacks to build practical tools that solve everyday and business challenges.",
   },
 };
 

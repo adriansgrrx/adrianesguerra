@@ -5,11 +5,10 @@ import { profileData, projectsData } from './data/portfolioData';
 
 export { profileData, projectsData };
 
-export function render(initialProjectSlug = null) {
+export function render() {
   return renderToString(
     <StrictMode>
-      <App initialProjectSlug={initialProjectSlug} />
+      <App />
     </StrictMode>
   );
 }
-

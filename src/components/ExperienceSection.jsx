@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { RippleButton } from '@/components/ui/ripple-button';
 
 export default function ExperienceSection({ experiences }) {
   const [expandedId, setExpandedId] = useState(null);
   const [showAll, setShowAll] = useState(false);
-
-  const visibleExperiences = showAll ? experiences : experiences.slice(0, 3);
 
   const toggleExpand = (id) => {
     setExpandedId((prev) => (prev === id ? null : id));
@@ -21,12 +19,13 @@ export default function ExperienceSection({ experiences }) {
 
       {/* Clean Editorial Collapsible List matching Credentials */}
       <ul className="space-y-1">
-        {visibleExperiences.map((exp) => {
+        {experiences.map((exp, idx) => {
           const isExpanded = expandedId === exp.id;
+          const isHidden = !showAll && idx >= 3;
           return (
             <li
               key={exp.id}
-              className="border-b border-white/5 py-3 transition-colors cursor-pointer group"
+              className={`border-b border-white/5 py-3 transition-colors cursor-pointer group ${isHidden ? 'hidden' : ''}`}
               onClick={() => toggleExpand(exp.id)}
             >
               <div className="flex items-start justify-between gap-4">
@@ -63,45 +62,42 @@ export default function ExperienceSection({ experiences }) {
                 </div>
               </div>
 
-              {/* Expandable Details */}
-              <AnimatePresence initial={false}>
-                {isExpanded && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <div className="pt-3 pb-2 space-y-2.5 text-xs text-neutral-300">
-                      {exp.description && (
-                        <p className="leading-relaxed font-normal text-neutral-400">
-                          {exp.description}
-                        </p>
-                      )}
-                      {exp.highlights && exp.highlights.length > 0 && (
-                        <ul className="space-y-1 text-neutral-400 pl-2 border-l border-white/10 my-2">
-                          {exp.highlights.map((h, hIdx) => (
-                            <li key={hIdx}>• {h}</li>
-                          ))}
-                        </ul>
-                      )}
-                      {exp.tags && exp.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1 pt-1">
-                          {exp.tags.map((tag, tIdx) => (
-                            <span
-                              key={tIdx}
-                              className="px-2 py-0.5 rounded bg-white/5 text-[11px] font-mono text-neutral-400"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Expandable Details (kept in DOM for SEO crawlability) */}
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                  isExpanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
+                aria-hidden={!isExpanded}
+              >
+                <div className="overflow-hidden">
+                  <div className="pt-3 pb-2 space-y-2.5 text-xs text-neutral-300">
+                    {exp.description && (
+                      <p className="leading-relaxed font-normal text-neutral-400">
+                        {exp.description}
+                      </p>
+                    )}
+                    {exp.highlights && exp.highlights.length > 0 && (
+                      <ul className="space-y-1 text-neutral-400 pl-2 border-l border-white/10 my-2">
+                        {exp.highlights.map((h, hIdx) => (
+                          <li key={hIdx}>• {h}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {exp.tags && exp.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1 pt-1">
+                        {exp.tags.map((tag, tIdx) => (
+                          <span
+                            key={tIdx}
+                            className="px-2 py-0.5 rounded bg-white/5 text-[11px] font-mono text-neutral-400"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
             </li>
           );
         })}
