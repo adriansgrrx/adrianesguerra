@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { flushSync } from 'react-dom';
+import { MotionConfig } from 'motion/react';
 import Sidebar from './components/Sidebar';
 import MobileNavbar from './components/MobileNavbar';
 import OverviewSection from './components/OverviewSection';
@@ -7,6 +9,7 @@ import SkillsSection from './components/SkillsSection';
 import ExperienceSection from './components/ExperienceSection';
 import AchievementsSection from './components/AchievementsSection';
 import ContactSection from './components/ContactSection';
+import SectionReveal from './components/SectionReveal';
 import { ProgressiveBlur } from '@/components/ui/progressive-blur';
 import { DotPattern } from '@/components/ui/dot-pattern';
 
@@ -34,31 +37,83 @@ export default function App() {
     }
   }, []);
 
+  const applyThemeClass = useCallback((targetTheme) => {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const resolved = targetTheme === 'system' ? (mediaQuery.matches ? 'dark' : 'light') : targetTheme;
+    const root = document.documentElement;
+    root.classList.toggle('dark', resolved === 'dark');
+    root.classList.toggle('light', resolved === 'light');
+    root.style.colorScheme = resolved;
+
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', resolved === 'dark' ? '#131314' : '#fafafa');
+    }
+  }, []);
+
   // Apply resolved theme class to <html> and listen for OS changes in 'system' mode
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const sync = () => applyThemeClass(theme);
 
-    const applyTheme = () => {
-      const resolved = theme === 'system' ? (mediaQuery.matches ? 'dark' : 'light') : theme;
-      const root = document.documentElement;
-      root.classList.toggle('dark', resolved === 'dark');
-      root.classList.toggle('light', resolved === 'light');
-      root.style.colorScheme = resolved;
-
-      const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-      if (metaThemeColor) {
-        metaThemeColor.setAttribute('content', resolved === 'dark' ? '#131314' : '#fafafa');
-      }
-    };
-
-    applyTheme();
+    sync();
     window.localStorage.setItem('theme', theme);
 
     if (theme === 'system') {
-      mediaQuery.addEventListener('change', applyTheme);
-      return () => mediaQuery.removeEventListener('change', applyTheme);
+      mediaQuery.addEventListener('change', sync);
+      return () => mediaQuery.removeEventListener('change', sync);
     }
-  }, [theme]);
+  }, [theme, applyThemeClass]);
+
+  const handleThemeChange = useCallback(
+    (nextTheme, event) => {
+      if (nextTheme === theme) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const supportsViewTransition = typeof document.startViewTransition === 'function';
+
+      if (!supportsViewTransition || prefersReducedMotion) {
+        const root = document.documentElement;
+        root.classList.add('theme-transitioning');
+        setTheme(nextTheme);
+        applyThemeClass(nextTheme);
+        window.setTimeout(() => root.classList.remove('theme-transitioning'), 280);
+        return;
+      }
+
+      const rect = event?.currentTarget?.getBoundingClientRect?.();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = document.startViewTransition(() => {
+        flushSync(() => {
+          setTheme(nextTheme);
+        });
+        applyThemeClass(nextTheme);
+      });
+
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 460,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      });
+    },
+    [theme, applyThemeClass]
+  );
 
   // Scrollspy to update active section and top progressive blur visibility
   useEffect(() => {
@@ -99,6 +154,7 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative min-h-screen bg-[#131314] text-[#e5e2e3] font-sans antialiased">
       {/* Viewport-pinned DotPattern background */}
       <div
@@ -120,7 +176,7 @@ export default function App() {
         profile={profileData}
         onNavigate={handleNavigate}
         theme={theme}
-        onThemeChange={setTheme}
+        onThemeChange={handleThemeChange}
       />
 
       {/* Split-Screen Shell: Fixed 20% Sidebar, 80% Main Canvas */}
@@ -131,27 +187,39 @@ export default function App() {
           activeSection={activeSection}
           onNavigate={handleNavigate}
           theme={theme}
-          onThemeChange={setTheme}
+          onThemeChange={handleThemeChange}
         />
 
         {/* Right Scrollable Editorial Content Canvas (80% portion on Desktop, centered container with large margins) */}
         <main className="relative flex-1 w-full lg:pl-[260px] xl:pl-[280px] min-h-screen py-10 sm:py-16 px-4 sm:px-10 lg:px-12 flex justify-center">
           <div className="w-full max-w-[760px] space-y-14 sm:space-y-20">
-            <OverviewSection profile={profileData} onNavigate={handleNavigate} />
-            <ProjectsSection
-              projects={projectsData}
-              projectTypes={projectTypes}
-            />
-            <SkillsSection
-              skillCategories={skillCategories}
-              proficiencyLevels={proficiencyLevels}
-            />
-            <ExperienceSection experiences={experiencesData} />
-            <AchievementsSection
-              achievements={achievementsData}
-              achievementTypes={achievementTypes}
-            />
-            <ContactSection contact={profileData.contact} />
+            <SectionReveal immediate>
+              <OverviewSection profile={profileData} onNavigate={handleNavigate} />
+            </SectionReveal>
+            <SectionReveal>
+              <ProjectsSection
+                projects={projectsData}
+                projectTypes={projectTypes}
+              />
+            </SectionReveal>
+            <SectionReveal>
+              <SkillsSection
+                skillCategories={skillCategories}
+                proficiencyLevels={proficiencyLevels}
+              />
+            </SectionReveal>
+            <SectionReveal>
+              <ExperienceSection experiences={experiencesData} />
+            </SectionReveal>
+            <SectionReveal>
+              <AchievementsSection
+                achievements={achievementsData}
+                achievementTypes={achievementTypes}
+              />
+            </SectionReveal>
+            <SectionReveal>
+              <ContactSection contact={profileData.contact} />
+            </SectionReveal>
           </div>
         </main>
       </div>
@@ -169,5 +237,6 @@ export default function App() {
         <ProgressiveBlur position="bottom" height="96px" />
       </div>
     </div>
+    </MotionConfig>
   );
 }

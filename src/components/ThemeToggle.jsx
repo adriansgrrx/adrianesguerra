@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { Monitor, Sun, Moon } from 'lucide-react';
 
 const options = [
@@ -7,7 +8,7 @@ const options = [
   { value: 'dark', label: 'Dark theme', Icon: Moon },
 ];
 
-export default function ThemeToggle({ theme, onChange }) {
+export default function ThemeToggle({ theme, onChange, layoutId = 'theme-toggle-pill' }) {
   return (
     <div
       role="radiogroup"
@@ -24,14 +25,21 @@ export default function ThemeToggle({ theme, onChange }) {
             aria-checked={isActive}
             aria-label={label}
             title={label}
-            onClick={() => onChange(value)}
-            className={`theme-toggle-btn flex h-7 w-7 items-center justify-center rounded-full transition-colors cursor-pointer ${
+            onClick={(e) => onChange(value, e)}
+            className={`theme-toggle-btn relative flex h-7 w-7 items-center justify-center rounded-full transition-colors cursor-pointer ${
               isActive
-                ? 'theme-toggle-btn-active bg-[#2c2e31] text-white'
+                ? 'text-white'
                 : 'text-neutral-400 hover:text-white'
             }`}
           >
-            <Icon className="h-3.5 w-3.5" />
+            {isActive && (
+              <motion.span
+                layoutId={layoutId}
+                transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                className="theme-toggle-btn-active absolute inset-0 rounded-full bg-[#2c2e31]"
+              />
+            )}
+            <Icon className="relative z-10 h-3.5 w-3.5" />
           </button>
         );
       })}
