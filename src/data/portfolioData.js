@@ -1,38 +1,8 @@
 export const profileData = {
-  brandName: "ai-drian",
   fullName: "Adrian Esguerra",
-  firstName: "Adrian",
-  lastName: "Esguerra",
   roleTitle: "Computer Engineer",
-  shortBio:
-    "Computer Engineer from PUP Manila with specialization in Big Data",
   hero: {
-    greeting: "Hi, I'm",
-    tagline:
-      "MDA @Vertiv | Ex-General Motors PH | AI Enthusiast | Computer Engineer | LSSYB Trained",
-    callToActionHighlight: "Let's solve real-world problems together.",
     avatar: "/avatar.png",
-    logo: "/brand-icon.png",
-    badges: [
-      {
-        id: "cpe",
-        label: "CpE Graduate (PUP Manila)",
-        icon: "Cpu",
-        variant: "default",
-      },
-      {
-        id: "gwa",
-        label: "GWA: 1.42",
-        icon: "Award",
-        variant: "default",
-      },
-      {
-        id: "status",
-        label: "Open to opportunities",
-        icon: "Briefcase",
-        variant: "status",
-      },
-    ],
     stats: [
       {
         id: "award",
@@ -40,7 +10,6 @@ export const profileData = {
         label: "Most Creative Award",
         detail: "National Tech Winner",
         icon: "Award",
-        targetSection: "achievements",
         accent: "#a8c7fa",
       },
       {
@@ -49,7 +18,6 @@ export const profileData = {
         label: "Ivy: MDM GenAI Chat Agent",
         detail: "CI & Innovation Award",
         icon: "Award",
-        targetSection: "projects",
         accent: "#a8c7fa",
       },
       {
@@ -58,58 +26,13 @@ export const profileData = {
         label: "Featured Works",
         detail: "AI, Web & Mobile",
         icon: "Code2",
-        targetSection: "projects",
         accent: "#d0bcff",
       },
     ],
-    primaryCta: {
-      label: "View Projects",
-      href: "#projects",
-    },
-    secondaryCta: {
-      label: "Request CV",
-      href: "#contact",
-      contactMode: "cv",
-    },
   },
   about: {
-    heading: "About",
-    headingHighlight: "Me",
-    subtitle: "Computer Engineer • PUP Manila",
     summary:
       "Computer Engineer building practical AI, data automation, and full-stack software — spanning GenAI chat agents and master data at Vertiv, analytics automation at General Motors, Flutter apps at 8Box Solutions, and award-winning computer vision projects.",
-    paragraphs: [
-      "Professional experience spanning master data administration and GenAI chat agent development at Vertiv, server analytics and Python/KNIME automation at General Motors, and production mobile app development in Flutter at 8Box Solutions.",
-      "One of the developers of SnapTrash (Most Creative Award at AppCon 2024), a YOLOv8-based computer vision defect detection thesis achieving 83% mAP, and data-driven disaster risk analytics for urban flooding in Mandaue City.",
-    ],
-    highlights: [
-      "BS Computer Engineering (Specialization in Big Data)",
-      "Polytechnic University of the Philippines (PUP Manila)",
-      "GWA: 1.42",
-    ],
-    pillars: [
-      {
-        id: "ai-cv",
-        title: "Computer Vision & AI",
-        description:
-          "Developing YOLOv8 models, defect detection systems (83% mAP), and GenAI chat agents using prompt engineering and cloud AI services.",
-        icon: "Brain",
-      },
-      {
-        id: "big-data",
-        title: "Big Data & Analytics",
-        description:
-          "Building automated workflows and statistical analysis using PySpark, KNIME, Python, Pandas, Tableau, and Power BI.",
-        icon: "Database",
-      },
-      {
-        id: "app-web",
-        title: "Mobile & Web Development",
-        description:
-          "Building production mobile apps with Flutter and native Android (Kotlin), along with full-stack web applications using React, TailwindCSS, and Node.js.",
-        icon: "Code",
-      },
-    ],
   },
   contact: {
     heading: "Drop me a message",
@@ -118,62 +41,27 @@ export const profileData = {
     email: "adrianr.esguerra@gmail.com",
     phone: "(+63) 938 557 9510",
     phoneHref: "tel:+639385579510",
-    availabilityHours: "Available Mon-Fri, 8AM-6PM",
     location: "Taguig City, NCR",
     workPreference: "Open to on-site, hybrid, and remote opportunities",
-    availabilityStatus: "Available for opportunities",
-    cvPath: "/cv/Esguerra_CV.pdf",
   },
   socials: [
     {
       id: "github",
-      name: "GitHub",
-      label: "adriansgrrx",
       href: "https://github.com/adriansgrrx",
-      icon: "Github",
     },
     {
       id: "linkedin",
-      name: "LinkedIn",
-      label: "Adrian Esguerra",
       href: "https://www.linkedin.com/in/adrian-esguerra-44a899189/",
-      icon: "Linkedin",
     },
     {
       id: "facebook",
-      name: "Facebook",
-      label: "Adrian Esguerra",
-      href: "https://www.facebook.com/",
-      icon: "Facebook",
+      href: "https://www.facebook.com/adriansgrrx/",
     },
-    {
-      id: "website",
-      name: "Portfolio",
-      label: "adrianesguerra.site",
-      href: "https://www.adrianesguerra.site",
-      icon: "Globe",
-    },
-    {
-      id: "email",
-      name: "Email",
-      label: "adrianr.esguerra@gmail.com",
-      href: "mailto:adrianr.esguerra@gmail.com",
-      icon: "Mail",
-    },
-  ],
-  techFocus: [
-    "Computer Vision & AI",
-    "Big Data Analytics",
-    "Mobile Development (Flutter)",
-    "Web Development (React / Node.js)",
   ],
   seo: {
     title: "Adrian Esguerra",
     description:
       "Adrian Esguerra is a Computer Engineer, Software Developer, and PUP graduate—an AI enthusiast building practical AI, data, and full-stack software.",
-    url: "https://www.adrianesguerra.site/",
-    ogImage: "https://www.adrianesguerra.site/og-image.jpg",
-    twitterImage: "https://www.adrianesguerra.site/og-image.jpg",
   },
 };
 
@@ -184,112 +72,47 @@ export const projectsData = [
     title: "SnapTrash",
     subtitle: "Empowering citizens for cleaner cities",
     awardBadge: "AppCon '24 Most Creative Award",
-    role: "AI Developer / UI/UX Designer / Frontend Developer",
     description:
       "AI-powered waste detection mobile app featuring real-time YOLOv8 classification and geolocation mapping, awarded Most Creative at AppCon 2024.",
     image: "/Featured/SnapTrash/snaptrash-main.png",
-    tags: ["Flutter", "Dart", "YOLOv8", "Roboflow", "Mapbox API", "Firebase"],
-    demoUrl: "#",
+    demoUrl: "https://www.facebook.com/share/1AAApwNGoX/",
     githubUrl: "#",
-    isGithubPrivate: true,
     type: "Mobile App",
-    date: "Nov 2024 – Apr 2025",
-    featured: true,
-    expandedDescription:
-      "Developed a mobile application for AI-powered waste detection with real-time classification and geolocation. Built a custom object detection model using YOLOv8 with a cross-functional team, winning Most Creative Award at AppCon 2024 by OTis Philippines, Inc.",
-    details: [
-      "Developed a mobile application for AI-powered waste detection with real-time classification and geolocation",
-      "Built a custom object detection model using YOLOv8 with a cross-functional team, showcasing teamwork",
-      "Won Most Creative Award at AppCon 2024, a national tech innovation competition by OTis Philippines, Inc.",
-      "Integrated Mapbox API for geolocation mapping and environmental tracking with a Flutter frontend",
-    ],
-    technologies: [
-      "Flutter",
-      "Dart",
-      "YOLOv8",
-      "Roboflow",
-      "Firebase",
-      "Mapbox API",
-    ],
-    stats: [
-      { label: "Recognition", value: "AppCon '24 Winner" },
-      { label: "Model", value: "YOLOv8 Vision" },
-      { label: "Mapping", value: "Mapbox Telemetry" },
-    ],
-    images: [
-      "/Featured/SnapTrash/snaptrash-main.png",
-      "/Featured/SnapTrash/snaptrash-feat-1.png",
-      "/Featured/SnapTrash/snaptrash-feat-2.png",
-      "/Featured/SnapTrash/snaptrash-feat-3.png",
-      "/Featured/SnapTrash/snaptrash-feat-4.png",
-      "/Featured/SnapTrash/snaptrash-cert.png",
-      "/Featured/SnapTrash/snaptrash-award.png",
-      "/Featured/SnapTrash/snaptrash-grp.png",
-    ],
+    technologies: ["Flutter", "Dart", "YOLOv8", "Roboflow", "Firebase", "Mapbox API"],
   },
   {
     id: 12,
     slug: "langnote",
     title: "LangNote",
     subtitle: "Personal Notebook Web App",
-    awardBadge: "",
-    role: "Fullstack Developer",
     description:
       "A clean, minimalist personal notebook web application designed for creating, organizing, and managing personal notes with secure user authentication.",
     image: "/Featured/LangNote/langnote-main.png",
-    tags: ["MongoDB", "Express.js", "React.js", "Node.js", "TailwindCSS"],
     demoUrl: "https://www.mylangnote.me/",
     githubUrl: "https://github.com/adriansgrrx/LangNote",
-    isGithubPrivate: false,
     type: "Web App",
-    date: "Jan 2025 – Present",
-    featured: true,
-    expandedDescription:
-      "A responsive fullstack personal notebook web application. Implemented core note-taking capabilities including note creation, editing, and deletion, along with user account registration and authentication to manage and store personal notes securely.",
-    details: [
-      "Developed a responsive personal notebook web application for capturing and organizing notes",
-      "Implemented user authentication allowing users to create accounts, log in, and securely manage notes",
-      "Engineered complete CRUD functionality for creating, viewing, updating, and deleting note entries",
-      "Designed an intuitive, minimalist user interface with responsive layouts using TailwindCSS",
-    ],
     technologies: [
-      "React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "TailwindCSS", "JavaScript"
-    ],
-    stats: [
-      { label: "Category", value: "Productivity" },
-      { label: "Architecture", value: "MERN Stack" },
-      { label: "Platform", value: "Web Application" },
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "TailwindCSS",
+      "JavaScript",
     ],
   },
   {
-    "id": 13,
-    "slug": "langdays",
-    "title": "LangDays",
-    "subtitle": "Celebration",
-    "awardBadge": "",
-    "role": "Fullstack Developer",
-    "description": "Interactive fullstack web application created to celebrate a birthday with a photo gallery and password-protected access.",
-    "image": "/Featured/LangDays/langdays-main.png",
-    "tags": ["MongoDB", "JavaScript", "Node.js", "React.js", "Express.js", "TailwindCSS"],
-    "demoUrl": "https://www.langdays.page/",
-    "githubUrl": "https://github.com/adriansgrrx/LangDays",
-    "isGithubPrivate": false,
-    "type": "Web App",
-    "date": "2026",
-    "featured": true,
-    "expandedDescription": "Developed a fullstack interactive web application designed to celebrate a birthday, featuring a photo grid background and a secure password-protected entry.",
-    "details": [
-      "Developed a fullstack interactive web application designed to celebrate a birthday",
-      "Implemented a secure password-protected entry system with backend authentication",
-      "Designed a responsive photo grid layout showcasing memorable moments"
-    ],
-    "technologies": [
-      "MongoDB", "JavaScript", "Node.js", "React.js", "Express.js", "TailwindCSS"
-    ],
-    "stats": [
-      { "label": "Platform", "value": "Web App" },
-      { "label": "Access", "value": "Password Protected" }
-    ]
+    id: 13,
+    slug: "langdays",
+    title: "LangDays",
+    subtitle: "Celebration",
+    description:
+      "Interactive fullstack web application created to celebrate a birthday with a photo gallery and password-protected access.",
+    image: "/Featured/LangDays/langdays-main.png",
+    demoUrl: "https://www.langdays.page/",
+    githubUrl: "https://github.com/adriansgrrx/LangDays",
+    type: "Web App",
+    technologies: ["MongoDB", "JavaScript", "Node.js", "React.js", "Express.js", "TailwindCSS"],
   },
   {
     id: 2,
@@ -297,26 +120,12 @@ export const projectsData = [
     title: "Undergraduate Thesis: AS3Ds Automation",
     subtitle: "Automated Sorting & Defect Detection of Electronic Components",
     awardBadge: "Undergraduate Thesis • 83% mAP",
-    role: "AI Developer / Python Programmer / Circuit & Wiring Lead",
     description:
       "YOLOv8-based computer vision system achieving 83% mAP in sorting electronic components and detecting defects with Arduino and edge accelerators.",
     image: "/Featured/AS3D/AS3D-2.png",
-    tags: ["Python", "YOLOv8", "OpenCV", "Roboflow", "Arduino Boards", "Raspberry Pi", "Google USB Coral"],
     demoUrl: "#",
     githubUrl: "https://github.com/adriansgrrx/EcompDetection",
-    isGithubPrivate: false,
     type: "AI System",
-    date: "A.Y. 2024 - 2025",
-    featured: true,
-    expandedDescription:
-      "Designed and tested a YOLOv8-based computer vision system achieving 83% mean Average Precision (mAP) in detecting resistors, LEDs, BJTs, capacitors, and visual defects for PUP CPE Laboratory with Arduino hardware sorting and edge deployment.",
-    details: [
-      "Designed and tested a YOLOv8-based computer vision system achieving 83% mean Average Precision (mAP) in detecting resistors, LEDs, BJTs, capacitors, and visual defects",
-      "Curated and preprocessed datasets of over 17,000 images to enhance data quality, ensuring accurate model training and validation",
-      "Integrated Arduino-controlled hardware with servo motors and conveyor mechanics for automated sorting",
-      "Deployed on Raspberry Pi and Google USB Coral for efficient edge computing performance",
-      "Coordinated with a team, applying project management practices to ensure effective collaboration",
-    ],
     technologies: [
       "Python",
       "YOLOv8",
@@ -327,106 +136,6 @@ export const projectsData = [
       "Google USB Coral",
       "ESP32",
     ],
-    stats: [
-      { label: "Precision", value: "83% mAP" },
-      { label: "Dataset Size", value: "17,000+ Images" },
-      { label: "Hardware", value: "Arduino + Pi" },
-    ],
-    images: [],
-  },
-  {
-    id: 3,
-    slug: "pup-moa-monitoring-system",
-    title: "PUP MOA Monitoring System",
-    subtitle: "Enterprise Document Governance",
-    awardBadge: "Institutional Project",
-    role: "UI/UX Designer",
-    description:
-      "Designed the UI for a full-stack MOA management web app focused on usability and administrative workflow efficiency at PUP Manila.",
-    image: "/Featured/PUP-MOA/MOA-4.png",
-    tags: ["Figma", "UI/UX", "React", "TailwindCSS", "Node.js", "Azure Blob Storage", "MySQL"],
-    demoUrl: "#",
-    githubUrl: "#",
-    isGithubPrivate: true,
-    type: "Web App",
-    date: "Mar 2025",
-    featured: true,
-    expandedDescription:
-      "Designed the UI for a full-stack MOA management web app focused on usability and workflow efficiency. Worked with a team of 8 using ReactJS, TailwindCSS, NodeJS, MySQL (Azure), and Azure Blob Storage for document handling.",
-    details: [
-      "Designed the UI for a full-stack MOA management web app focused on usability and workflow efficiency",
-      "Worked with a team of 8 using ReactJS, TailwindCSS, NodeJS, MySQL (Azure), and Azure Blob Storage for document handling",
-      "Established comprehensive Figma prototypes and user journey testing for institutional administrators",
-      "Streamlined institutional agreement tracking, status monitoring, and secure document governance",
-    ],
-    technologies: ["Figma", "React", "TailwindCSS", "Node.js", "MySQL (Azure)", "Azure Blob Storage"],
-    stats: [
-      { label: "Team Size", value: "8 Contributors" },
-      { label: "Platform", value: "Azure + Web" },
-      { label: "Role", value: "UI/UX Designer" },
-    ],
-    images: [
-      "/Featured/PUP-MOA/MOA-1.png",
-      "/Featured/PUP-MOA/MOA-2.png",
-      "/Featured/PUP-MOA/MOA-3.png",
-    ],
-  },
-  {
-    id: 4,
-    slug: "urban-flooding-eda-mandaue",
-    title: "Exploratory Data Analysis of Urban Flooding in Mandaue City",
-    subtitle: "Contributing Factors and Risks",
-    awardBadge: "Big Data Research",
-    role: "Data Analyst / Data Visualizer",
-    description:
-      "Big data study analyzing multi-year rainfall telemetry and K-Means Clustering on Kaggle datasets to uncover urban flood risk factors in Mandaue City.",
-    image: "/Featured/EDA/EDA-main.png",
-    tags: [
-      "Python",
-      "Apache Spark",
-      "Pandas",
-      "Tableau",
-      "K-Means Clustering",
-      "NumPy",
-      "Matplotlib",
-    ],
-    demoUrl: "#",
-    githubUrl: "#",
-    isGithubPrivate: true,
-    type: "Data Analysis",
-    date: "Sep 2024",
-    featured: true,
-    expandedDescription:
-      "Conducted data wrangling, statistical analysis, and visualization using Kaggle (Project CCHAIN) datasets to uncover contributing factors to urban flooding. Applied machine learning techniques, specifically K-Means Clustering, to identify and group barangay areas based on population risk and vulnerability.",
-    details: [
-      "Conducted data wrangling, statistical analysis, and visualization using Kaggle (Project CCHAIN) datasets to uncover contributing factors to urban flooding",
-      "Applied machine learning techniques, specifically K-Means Clustering, to identify and group barangay areas based on population risk and vulnerability",
-      "Produced evidence-based insights and interactive Tableau visualizations to support disaster risk reduction initiatives",
-      "Processed distributed datasets using Apache Spark and Pandas pipelines",
-    ],
-    technologies: [
-      "Python",
-      "Apache Spark",
-      "Pandas",
-      "Tableau",
-      "K-Means Clustering",
-      "SQL",
-      "NumPy",
-      "Matplotlib",
-    ],
-    stats: [
-      { label: "Framework", value: "Apache Spark" },
-      { label: "Visuals", value: "Tableau Dashboards" },
-      { label: "Technique", value: "K-Means Clustering" },
-    ],
-    images: [
-      "/Featured/EDA/EDA-1.png",
-      "/Featured/EDA/EDA-2.png",
-      "/Featured/EDA/EDA-3.png",
-      "/Featured/EDA/EDA-4.png",
-      "/Featured/EDA/EDA-6.png",
-      "/Featured/EDA/EDA-7.png",
-    ],
   },
   {
     id: 5,
@@ -434,35 +143,13 @@ export const projectsData = [
     title: "GoMommy",
     subtitle: "Pregnancy Companion Mobile App",
     awardBadge: "Native Android App",
-    role: "UI/UX Designer / Frontend Developer",
     description:
       "Native Android companion app built in Kotlin to support mothers and expectant women with intuitive navigation and maternal health tracking.",
     image: "/Featured/GoMommy/gomommy-1.png",
-    tags: ["Android Studio", "Kotlin", "XML", "Firebase"],
     demoUrl: "#",
     githubUrl: "https://github.com/applife2023/GoMommy",
-    isGithubPrivate: false,
     type: "Mobile App",
-    date: "Jul 2023",
-    featured: true,
-    expandedDescription:
-      "Developed the frontend of a mobile app in Android Studio using Kotlin, creating clean UI components and intuitive navigation to support mothers and expectant women.",
-    details: [
-      "Developed the frontend of a mobile app in Android Studio using Kotlin, creating clean UI components and intuitive navigation",
-      "Designed and implemented interactive user interfaces tailored for mothers and expectant women",
-      "Implemented pregnancy timeline tracking, milestones, and ovulation calendar logic",
-      "Integrated Firebase for reliable user data handling and modern UI/UX principles",
-    ],
     technologies: ["Android Studio", "Kotlin", "XML", "Firebase"],
-    stats: [
-      { label: "Platform", value: "Android Native" },
-      { label: "Language", value: "Kotlin" },
-      { label: "Backend", value: "Firebase Realtime" },
-    ],
-    images: [
-      "/Featured/GoMommy/gomommy-2.png",
-      "/Featured/GoMommy/gomommy-3.png",
-    ],
   },
 ];
 
@@ -474,133 +161,61 @@ export const projectTypes = [
   "Data Analysis",
 ];
 
-export const sectionsConfig = [
-  {
-    id: "overview",
-    name: "Overview",
-    href: "#overview",
-    icon: "Sparkles",
-    enabled: true,
-    showInNavbar: true,
-    showInFooter: false,
-  },
-  {
-    id: "about",
-    name: "About",
-    href: "#about",
-    icon: "User",
-    enabled: true,
-    showInNavbar: true,
-    showInFooter: true,
-  },
-  {
-    id: "projects",
-    name: "Projects",
-    href: "#projects",
-    icon: "FolderGit2",
-    enabled: true,
-    showInNavbar: true,
-    showInFooter: true,
-  },
-  {
-    id: "skills",
-    name: "Skills",
-    href: "#skills",
-    icon: "Cpu",
-    enabled: true,
-    showInNavbar: true,
-    showInFooter: true,
-  },
-  {
-    id: "experience",
-    name: "Experience",
-    href: "#experience",
-    icon: "Briefcase",
-    enabled: true,
-    showInNavbar: true,
-    showInFooter: true,
-  },
-  {
-    id: "achievements",
-    name: "Credentials",
-    href: "#achievements",
-    icon: "Award",
-    enabled: true,
-    showInNavbar: true,
-    showInFooter: true,
-  },
-  {
-    id: "contact",
-    name: "Contact",
-    href: "#contact",
-    icon: "Mail",
-    enabled: true,
-    showInNavbar: true,
-    showInFooter: true,
-  },
-];
-
 export const skillCategories = [
   {
     id: "frontend",
     name: "Frontend",
-    icon: "Code",
     skills: [
-      { name: "React.js", slug: "react", proficiency: "Advanced" },
-      { name: "JavaScript", slug: "javascript", proficiency: "Advanced" },
-      { name: "HTML5", slug: "html5", proficiency: "Advanced" },
-      { name: "CSS3", slug: "css", proficiency: "Advanced" },
-      { name: "Tailwind CSS", slug: "tailwindcss", proficiency: "Advanced" },
-      { name: "shadcn/ui", slug: "shadcnui", color: "a8c7fa", proficiency: "Intermediate" },
-      { name: "Vite", slug: "vite", proficiency: "Intermediate" },
+      { name: "React.js" },
+      { name: "JavaScript" },
+      { name: "HTML5" },
+      { name: "CSS3" },
+      { name: "Tailwind CSS" },
+      { name: "shadcn/ui" },
+      { name: "Vite" },
     ],
   },
   {
     id: "backend-databases",
     name: "Backend & Databases",
-    icon: "Database",
     skills: [
-      { name: "Node.js", slug: "nodedotjs", proficiency: "Intermediate" },
-      { name: "Express.js", slug: "express", color: "a8c7fa", proficiency: "Intermediate" },
-      { name: "Python", slug: "python", proficiency: "Advanced" },
-      { name: "RESTful APIs", proficiency: "Intermediate" },
-      { name: "PostgreSQL", slug: "postgresql", proficiency: "Intermediate" },
-      { name: "MySQL", slug: "mysql", proficiency: "Intermediate" },
-      { name: "MongoDB", slug: "mongodb", proficiency: "Intermediate" },
-      { name: "Firebase", slug: "firebase", proficiency: "Intermediate" },
+      { name: "Node.js" },
+      { name: "Express.js" },
+      { name: "Python" },
+      { name: "RESTful APIs" },
+      { name: "PostgreSQL" },
+      { name: "MySQL" },
+      { name: "MongoDB" },
+      { name: "Firebase" },
     ],
   },
   {
     id: "mobile-ai",
     name: "Mobile & AI Engineering",
-    icon: "Smartphone",
     skills: [
-      { name: "Flutter", slug: "flutter", proficiency: "Advanced" },
-      { name: "Dart", slug: "dart", proficiency: "Advanced" },
-      { name: "Kotlin", slug: "kotlin", proficiency: "Intermediate" },
-      { name: "Android Studio", slug: "androidstudio", proficiency: "Intermediate" },
-      { name: "YOLOv8 / OpenCV", slug: "opencv", proficiency: "Intermediate" },
-      { name: "TensorFlow", slug: "tensorflow", proficiency: "Beginner" },
-      { name: "PyTorch", slug: "pytorch", proficiency: "Beginner" },
-      { name: "LangChain", slug: "langchain", color: "a8c7fa", proficiency: "Beginner" },
+      { name: "Flutter" },
+      { name: "Dart" },
+      { name: "Kotlin" },
+      { name: "Android Studio" },
+      { name: "YOLOv8 / OpenCV" },
+      { name: "TensorFlow" },
+      { name: "PyTorch" },
+      { name: "LangChain" },
     ],
   },
   {
     id: "cloud-tools",
     name: "Cloud & Dev Tools",
-    icon: "FolderGit2",
     skills: [
-      { name: "Git", slug: "git", proficiency: "Advanced" },
-      { name: "GitHub", slug: "github", color: "a8c7fa", proficiency: "Advanced" },
-      { name: "Figma", slug: "figma", proficiency: "Advanced" },
-      { name: "Azure", proficiency: "Intermediate" },
-      { name: "CI/CD", proficiency: "Beginner" },
-      { name: "Agile (Scrum)", proficiency: "Intermediate" },
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "Figma" },
+      { name: "Azure" },
+      { name: "CI/CD" },
+      { name: "Agile (Scrum)" },
     ],
   },
 ];
-
-export const proficiencyLevels = ["All", "Advanced", "Intermediate", "Beginner"];
 
 export const experiencesData = [
   {
@@ -609,7 +224,6 @@ export const experiencesData = [
     role: "Service Support Coordinator II (Master Data Administrator)",
     period: "Feb 2026 – Present",
     location: "Mandaluyong City",
-    type: "Full-Time",
     description:
       "Handle creation, update, and maintenance of master data records within Vertiv’s “source of truth”, coordinating service timelines and developing GenAI process automations.",
     highlights: [
@@ -624,7 +238,6 @@ export const experiencesData = [
     role: "Server Analytics Intern",
     period: "Sep 2024 – Nov 2024",
     location: "BGC, Taguig",
-    type: "Internship",
     description:
       "Built automated analytics and data extraction workflows in KNIME and Python while managing Power BI dashboards for server infrastructure operations.",
     highlights: [
@@ -640,7 +253,6 @@ export const experiencesData = [
     role: "Part-Time Flutter Developer",
     period: "Dec 2023 – Jul 2024",
     location: "Ortigas-Center, Pasig City",
-    type: "Part-Time",
     description:
       "Contributed to the development of production mobile apps in Flutter, implementing API integrations and fixing bugs to improve reliability.",
     highlights: [
@@ -654,7 +266,6 @@ export const experiencesData = [
     role: "Flutter Developer Intern",
     period: "Aug 2023 – Oct 2023",
     location: "Ortigas-Center, Pasig City",
-    type: "Internship",
     description:
       "Designed and tested reusable frontend components in Flutter that supported faster development in later projects.",
     highlights: [
@@ -668,7 +279,6 @@ export const experiencesData = [
     role: "Part-Time Math Tutor & Checker",
     period: "Apr 2023 – Jul 2023",
     location: "Doña Aurora, Quezon City",
-    type: "Part-Time",
     description:
       "Guided students in mastering fundamental math concepts through individualized support and encouragement.",
     highlights: [
@@ -686,7 +296,6 @@ export const achievementsData = [
       "Professional certification validating SQL data manipulation, transformation, and relational pipeline fundamentals.",
     date: "Jul 2025",
     type: "Certification",
-    issuer: "Datacamp",
     expandedDescription:
       "Certified by Datacamp in SQL for Data Engineering, demonstrating proficiency in relational database operations, table structuring, advanced joins, indexing, and data pipeline transformations.",
     details: [
@@ -704,7 +313,6 @@ export const achievementsData = [
       "Demonstrates foundational expertise in AI, ML, and Generative AI services on Oracle Cloud Infrastructure.",
     date: "Aug 2025 – Aug 2027",
     type: "Certification",
-    issuer: "Oracle",
     expandedDescription:
       "Validates expertise in AI and ML fundamentals on Oracle Cloud Infrastructure, covering Generative AI architectures, LLMs, OCI AI services (vision, speech, language), and Vector Database integration.",
     details: [
@@ -728,7 +336,6 @@ export const achievementsData = [
       "Comprehensive training on OpenAI APIs, prompt engineering, few-shot techniques, and AI safety practices.",
     date: "Aug 2025",
     type: "Certification",
-    issuer: "Scrimba",
     expandedDescription:
       "Hands-on training covering OpenAI APIs, prompt engineering strategies, token optimization, DALL·E 3 integration, and responsible AI safety guidelines.",
     details: [
@@ -746,7 +353,6 @@ export const achievementsData = [
       "Course on building AI applications using LangChain.js, Supabase vector storage, embeddings, and custom chains.",
     date: "Aug 2025",
     type: "Certification",
-    issuer: "Scrimba",
     expandedDescription:
       "Hands-on course applying LangChain.js to develop retrieval-augmented workflows, Supabase vector embeddings, prompt templates, and modular RunnableSequences.",
     details: [
@@ -764,7 +370,6 @@ export const achievementsData = [
       "Won Most Creative Award for SnapTrash, an AI-powered waste detection mobile app, in a national tech competition.",
     date: "Nov 2024 – Apr 2025",
     type: "Competition",
-    issuer: "OTis Philippines, Inc.",
     expandedDescription:
       "Recognized with the Most Creative Award at AppCon 2024, a national tech innovation competition organized by OTis Philippines, Inc., for SnapTrash—an AI-powered waste detection mobile application with real-time YOLOv8 classification and geolocation.",
     details: [
@@ -781,7 +386,6 @@ export const achievementsData = [
       "Cisco-certified training covering network switching, IP routing, VLANs, and wireless LAN configuration.",
     date: "Jul 2024",
     type: "Certification",
-    issuer: "Cisco",
     expandedDescription:
       "Deepened knowledge in network switching, IP routing protocols, VLANs, and wireless network setup. Gained practical experience configuring and troubleshooting small-to-medium networks with Cisco Packet Tracer.",
     details: [
@@ -799,7 +403,6 @@ export const achievementsData = [
       "Data visualization training in Tableau for executive reporting, calculations, and exploratory analysis.",
     date: "Jul 2024",
     type: "Certification",
-    issuer: "Datacamp",
     expandedDescription:
       "Comprehensive training covering Tableau dashboard creation, calculated fields, statistical mapping, and interactive visual analytics for business intelligence.",
     details: [
@@ -817,7 +420,6 @@ export const achievementsData = [
       "National certificate validating technical competency in website design, HTML/CSS layouting, and responsiveness.",
     date: "May 2024",
     type: "Certification",
-    issuer: "TESDA",
     expandedDescription:
       "A TESDA-accredited national certification validating competence in creative web design, semantic HTML/CSS, responsive UI layouting, and visual assets creation.",
     details: [
@@ -835,7 +437,6 @@ export const achievementsData = [
       "Hands-on training in Python and Pandas for data wrangling, aggregation, and transformation.",
     date: "May 2024",
     type: "Certification",
-    issuer: "Datacamp",
     expandedDescription:
       "Focused on practical Python data analysis with Pandas, covering data extraction, cleaning, indexing, group-by operations, and exploratory analysis.",
     details: [
@@ -853,7 +454,6 @@ export const achievementsData = [
       "Technical training on distributed data processing and large-scale transformations with Apache Spark and Python.",
     date: "Apr 2024",
     type: "Certification",
-    issuer: "Datacamp",
     expandedDescription:
       "Focused on big data architecture, distributed computation, and hands-on PySpark DataFrame operations on large datasets via Datacamp.",
     details: [
@@ -871,7 +471,6 @@ export const achievementsData = [
       "Foundational networking certification covering IPv4/IPv6 architectures, Ethernet operations, and protocol stacks.",
     date: "Feb 2024",
     type: "Certification",
-    issuer: "Cisco",
     expandedDescription:
       "Covered networking fundamentals, protocols, and devices under Cisco Networking Academy, including IP addressing schemes, subnetting, and switch/router initial configurations.",
     details: [
@@ -889,7 +488,6 @@ export const achievementsData = [
       "Oversees the organization’s creative direction and branding initiatives across digital platforms.",
     date: "Apr 2025 – Nov 2025",
     type: "Leadership",
-    issuer: "CyberPH",
     expandedDescription:
       "Served as Vice President for Creatives at CyberPH, directing the visual branding strategy and ensuring visually cohesive, engaging promotional materials across digital platforms.",
     details: [
@@ -906,7 +504,6 @@ export const achievementsData = [
       "Led the creation of visual materials for student events and campaigns, ensuring consistent branding.",
     date: "Sep 2024 – Sep 2025",
     type: "Leadership",
-    issuer: "ICpEP.SE PUP Manila",
     expandedDescription:
       "Led the visual design team for the Institute of Computer Engineers of the Philippines Student Edition (ICpEP.SE) – PUP Manila, producing materials for student campaigns and events.",
     details: [
@@ -923,7 +520,6 @@ export const achievementsData = [
       "Served as one of the leads in creating publication materials for social media, ensuring visual consistency.",
     date: "Sep 2024 – Sep 2025",
     type: "Leadership",
-    issuer: "PUP CEHS",
     expandedDescription:
       "Led publication design for the PUP College of Engineering Honor's Society (PUP CEHS), maintaining brand identity and timely distribution of official academic announcements.",
     details: [
@@ -939,7 +535,6 @@ export const achievementsData = [
       "Supported publication design, layout, and promotional materials for academic events.",
     date: "Sep 2022 – Sep 2023",
     type: "Leadership",
-    issuer: "PUP CEHS",
     expandedDescription:
       "Assisted in creative layouts and graphic production for honor society initiatives and university events at PUP Manila.",
     details: [

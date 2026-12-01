@@ -18,7 +18,6 @@ import {
   projectsData,
   projectTypes,
   skillCategories,
-  proficiencyLevels,
   experiencesData,
   achievementsData,
   achievementTypes,
@@ -203,10 +202,7 @@ export default function App() {
               />
             </SectionReveal>
             <SectionReveal>
-              <SkillsSection
-                skillCategories={skillCategories}
-                proficiencyLevels={proficiencyLevels}
-              />
+              <SkillsSection skillCategories={skillCategories} />
             </SectionReveal>
             <SectionReveal>
               <ExperienceSection experiences={experiencesData} />

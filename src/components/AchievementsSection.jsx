@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { RippleButton } from '@/components/ui/ripple-button';
 
 export default function AchievementsSection({ achievements, achievementTypes }) {
@@ -76,38 +77,59 @@ export default function AchievementsSection({ achievements, achievementTypes }) 
                   <span className="text-xs text-neutral-500 font-mono">
                     {item.type}
                   </span>
-                  <button className="text-neutral-500 group-hover:text-neutral-300 transition-colors">
-                    {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  <button
+                    type="button"
+                    aria-label={isExpanded ? 'Collapse details' : 'Expand details'}
+                    aria-expanded={isExpanded}
+                    className="text-neutral-500 group-hover:text-neutral-300 transition-colors cursor-pointer"
+                  >
+                    <motion.span
+                      animate={{ rotate: isExpanded ? 180 : 0 }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      className="flex"
+                    >
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    </motion.span>
                   </button>
                 </div>
               </div>
 
               {/* Expandable Details */}
-              {isExpanded && (
-                <div className="pt-3 pb-2 space-y-2.5 text-xs text-neutral-300 animate-fadeIn">
-                  {item.expandedDescription && (
-                    <p className="leading-relaxed font-normal text-neutral-400">
-                      {item.expandedDescription}
-                    </p>
-                  )}
-                  {item.details && (
-                    <ul className="space-y-1 text-neutral-400 pl-2 border-l border-white/10 my-2">
-                      {item.details.map((d, i) => (
-                        <li key={i}>• {d}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {item.technologies && (
-                    <div className="flex flex-wrap gap-1 pt-1">
-                      {item.technologies.map((t, i) => (
-                        <span key={i} className="px-2 py-0.5 rounded bg-white/5 text-[11px] font-mono text-neutral-400">
-                          {t}
-                        </span>
-                      ))}
+              <AnimatePresence initial={false}>
+                {isExpanded && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="pt-3 pb-2 space-y-2.5 text-xs text-neutral-300">
+                      {item.expandedDescription && (
+                        <p className="leading-relaxed font-normal text-neutral-400">
+                          {item.expandedDescription}
+                        </p>
+                      )}
+                      {item.details && (
+                        <ul className="space-y-1 text-neutral-400 pl-2 border-l border-white/10 my-2">
+                          {item.details.map((d, i) => (
+                            <li key={i}>• {d}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {item.technologies && (
+                        <div className="flex flex-wrap gap-1 pt-1">
+                          {item.technologies.map((t, i) => (
+                            <span key={i} className="px-2 py-0.5 rounded bg-white/5 text-[11px] font-mono text-neutral-400">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-              )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </li>
           );
         })}
