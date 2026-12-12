@@ -16,7 +16,6 @@ import { DotPattern } from '@/components/ui/dot-pattern';
 import {
   profileData,
   projectsData,
-  projectTypes,
   skillCategories,
   experiencesData,
   achievementsData,
@@ -196,10 +195,7 @@ export default function App() {
               <OverviewSection profile={profileData} onNavigate={handleNavigate} />
             </SectionReveal>
             <SectionReveal>
-              <ProjectsSection
-                projects={projectsData}
-                projectTypes={projectTypes}
-              />
+              <ProjectsSection projects={projectsData} />
             </SectionReveal>
             <SectionReveal>
               <SkillsSection skillCategories={skillCategories} />
@@ -214,7 +210,10 @@ export default function App() {
               />
             </SectionReveal>
             <SectionReveal>
-              <ContactSection contact={profileData.contact} />
+              <ContactSection
+                contact={profileData.contact}
+                socials={profileData.socials}
+              />
             </SectionReveal>
           </div>
         </main>

@@ -178,14 +178,6 @@ export const profileData = {
   },
 };
 
-export const projectTypes = [
-  "All",
-  "Mobile App",
-  "AI System",
-  "Web App",
-  "Data Analysis",
-];
-
 export const skillCategories = [
   {
     id: "frontend",

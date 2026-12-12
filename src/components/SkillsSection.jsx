@@ -52,7 +52,7 @@ export default function SkillsSection({ skillCategories }) {
   return (
     <section id="skills" className="scroll-mt-12 border-b border-white/10 pb-16 pt-6">
       <div className="text-xs tracking-widest uppercase text-neutral-500 font-mono mb-10">
-        <h2>02 / Technical Stack & Skills</h2>
+        <h2>02 / Tech Skills</h2>
       </div>
 
       {/* Structured Software Development Stack Grid */}

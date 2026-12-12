@@ -4,7 +4,7 @@ import * as React from 'react'
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 
-import { Carousel, CarouselNext, CarouselPrevious } from '@/components/ui/carousel'
+import { Carousel } from '@/components/ui/carousel'
 
 const PLACEHOLDER_IMAGE = '/project-placeholder.svg'
 
@@ -85,17 +85,37 @@ function arcStyle(offset) {
     rotateY: -offset * THETA,
     scale: Math.max(0.48, 1 - abs * 0.16),
     opacity: abs > 2 ? 0 : 1,
-    zIndex: 10 - abs,
+    zIndex: 10 - Math.round(abs),
   }
 }
+
+const SWIPE_LOCK_PX = 8
+const SWIPE_THRESHOLD_PX = 40
+const FLICK_DISTANCE_PX = 18
+const FLICK_MAX_MS = 250
 
 const RadialCarousel = ({ projects = [] }) => {
   const total = projects.length
   const [active, setActive] = React.useState(0)
+  const [dragOffset, setDragOffset] = React.useState(0)
+  const [isDragging, setIsDragging] = React.useState(false)
+
+  const dragStateRef = React.useRef({
+    active: false,
+    locked: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    startTime: 0,
+    lastDx: 0,
+  })
+  const didSwipeRef = React.useRef(false)
 
   // Reset active index when the filtered project list changes
   React.useEffect(() => {
     setActive(0)
+    setDragOffset(0)
+    setIsDragging(false)
   }, [total])
 
   const go = React.useCallback(
@@ -104,6 +124,99 @@ const RadialCarousel = ({ projects = [] }) => {
       setActive((i) => (i + dir + total) % total)
     },
     [total]
+  )
+
+  const handlePointerDown = React.useCallback(
+    (e) => {
+      if (total <= 1) return
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+
+      dragStateRef.current = {
+        active: true,
+        locked: false,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        startTime: performance.now(),
+        lastDx: 0,
+      }
+      didSwipeRef.current = false
+    },
+    [total]
+  )
+
+  const handlePointerMove = React.useCallback((e) => {
+    const state = dragStateRef.current
+    if (!state.active || state.pointerId !== e.pointerId) return
+
+    const dx = e.clientX - state.startX
+    const dy = e.clientY - state.startY
+
+    if (!state.locked) {
+      if (Math.abs(dx) < SWIPE_LOCK_PX && Math.abs(dy) < SWIPE_LOCK_PX) return
+
+      // Yield to vertical page scrolling if the gesture is primarily vertical
+      if (Math.abs(dy) > Math.abs(dx)) {
+        state.active = false
+        return
+      }
+
+      state.locked = true
+      didSwipeRef.current = true
+      setIsDragging(true)
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId)
+      } catch {
+        // Ignore if pointer capture is unavailable
+      }
+    }
+
+    state.lastDx = dx
+    const clamped = Math.max(-0.45, Math.min(0.45, dx / 220))
+    setDragOffset(clamped)
+  }, [])
+
+  const finishDrag = React.useCallback(
+    (e, cancelled = false) => {
+      const state = dragStateRef.current
+      if (!state.active || state.pointerId !== e.pointerId) return
+
+      const wasLocked = state.locked
+      const dx = cancelled ? 0 : state.lastDx
+      const elapsed = performance.now() - state.startTime
+
+      state.active = false
+      state.locked = false
+      state.pointerId = null
+      state.lastDx = 0
+
+      if (wasLocked) {
+        try {
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+            e.currentTarget.releasePointerCapture(e.pointerId)
+          }
+        } catch {
+          // Ignore if pointer capture was already released
+        }
+
+        const isSwipe =
+          Math.abs(dx) >= SWIPE_THRESHOLD_PX ||
+          (Math.abs(dx) >= FLICK_DISTANCE_PX && elapsed <= FLICK_MAX_MS)
+
+        if (isSwipe) {
+          go(dx < 0 ? 1 : -1)
+        }
+
+        setDragOffset(0)
+        setIsDragging(false)
+
+        // Prevent the trailing click event from opening/selecting a card after a swipe
+        window.setTimeout(() => {
+          didSwipeRef.current = false
+        }, 0)
+      }
+    },
+    [go]
   )
 
   // Keyboard navigation (ignore when typing in inputs/textareas)
@@ -126,8 +239,14 @@ const RadialCarousel = ({ projects = [] }) => {
   return (
     <Carousel className="flex w-full flex-col items-center gap-6 py-4 select-none">
       <div
-        className="relative h-[340px] w-full overflow-hidden"
+        className={`relative h-[356px] w-full overflow-hidden touch-pan-y ${
+          total > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
+        }`}
         style={{ perspective: '1000px' }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={(e) => finishDrag(e, false)}
+        onPointerCancel={(e) => finishDrag(e, true)}
       >
         {projects.map((project, i) => {
           let offset = 0
@@ -138,18 +257,25 @@ const RadialCarousel = ({ projects = [] }) => {
             offset = raw > total / 2 ? raw - total : raw
           }
 
-          const { x, rotateY, scale, opacity, zIndex } = arcStyle(offset)
+          const { x, rotateY, scale, opacity, zIndex } = arcStyle(offset + dragOffset)
           const isActive = offset === 0
           const projectUrl = getProjectUrl(project)
 
           return (
             <motion.div
               key={project.id ?? i}
-              className={`absolute top-2 left-1/2 ${!isActive || projectUrl ? 'cursor-pointer' : 'cursor-default'}`}
+              className={`absolute top-3 left-1/2 ${
+                isDragging
+                  ? 'cursor-grabbing'
+                  : !isActive || projectUrl
+                    ? 'cursor-pointer'
+                    : 'cursor-default'
+              }`}
               style={{ width: 276, height: 320, marginLeft: -138, zIndex }}
               animate={{ x, rotateY, scale, opacity }}
-              transition={SPRING}
+              transition={isDragging ? { duration: 0.08, ease: 'linear' } : SPRING}
               onClick={() => {
+                if (didSwipeRef.current) return
                 if (isActive) {
                   if (projectUrl) {
                     window.open(projectUrl, '_blank', 'noopener,noreferrer')
@@ -168,7 +294,7 @@ const RadialCarousel = ({ projects = [] }) => {
             >
               <div
                 data-carousel-card="true"
-                className="relative flex size-full flex-col justify-between overflow-hidden rounded-2xl bg-[#18191b] p-5"
+                className="relative flex size-full flex-col justify-between overflow-hidden rounded-2xl bg-[#18191b] p-5 shadow-[0_8px_20px_-6px_rgba(0,0,0,0.45),0_2px_6px_-2px_rgba(0,0,0,0.28)]"
               >
                 {/* Background image (falls back to placeholder until project images are added) */}
                 <img
@@ -187,13 +313,13 @@ const RadialCarousel = ({ projects = [] }) => {
                   className="pointer-events-none absolute inset-0 size-full object-cover"
                 />
 
-                {/* Solid readability scrim over the background image */}
+                {/* Readability scrim over the background image */}
                 <div
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-0 transition-colors duration-200 ${
                     isActive
-                      ? 'carousel-scrim-active bg-gradient-to-t from-[#131314] via-[#131314]/85 to-[#131314]/30'
-                      : 'carousel-scrim-inactive bg-[#131314]/75'
+                      ? 'carousel-scrim-active bg-gradient-to-t from-[#131314]/95 via-[#131314]/60 to-[#131314]/25'
+                      : 'carousel-scrim-inactive bg-[#131314]/60'
                   }`}
                 />
 
@@ -206,7 +332,7 @@ const RadialCarousel = ({ projects = [] }) => {
 
                 {/* Bottom Description & Active-only View Link */}
                 <div className="relative z-10 space-y-3 pt-2">
-                  <p className="text-xs leading-relaxed text-neutral-300 line-clamp-4">
+                  <p className="font-sans text-xs font-normal not-italic leading-relaxed text-white line-clamp-4">
                     {project.description}
                   </p>
 
@@ -241,22 +367,10 @@ const RadialCarousel = ({ projects = [] }) => {
       </div>
 
       {total > 1 && (
-        <div className="flex items-center gap-4">
-          <CarouselPrevious
-            className="static top-auto left-auto translate-y-0 border-white/15 bg-[#1e1f20] text-neutral-200 hover:bg-[#282a2c] hover:text-white cursor-pointer"
-            onClick={() => go(-1)}
-            disabled={false}
-          />
-
+        <div className="flex items-center justify-center">
           <span className="font-mono text-xs text-neutral-400 tabular-nums">
             {String(safeActive + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
           </span>
-
-          <CarouselNext
-            className="static top-auto right-auto translate-y-0 border-white/15 bg-[#1e1f20] text-neutral-200 hover:bg-[#282a2c] hover:text-white cursor-pointer"
-            onClick={() => go(1)}
-            disabled={false}
-          />
         </div>
       )}
     </Carousel>
