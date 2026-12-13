@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { MotionConfig } from 'motion/react';
 import Sidebar from './components/Sidebar';
@@ -12,6 +12,7 @@ import ContactSection from './components/ContactSection';
 import SectionReveal from './components/SectionReveal';
 import { ProgressiveBlur } from '@/components/ui/progressive-blur';
 import { DotPattern } from '@/components/ui/dot-pattern';
+import { FlickeringGrid } from '@/components/ui/flickering-grid';
 
 import {
   profileData,
@@ -114,29 +115,56 @@ export default function App() {
   );
 
   // Scrollspy to update active section and top progressive blur visibility
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowTopBlur(window.scrollY > 16);
+  const scrollSpyRef = useRef(null);
+  scrollSpyRef.current = () => {
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    setShowTopBlur(scrollY > 16);
 
-      const sectionIds = ['home', 'projects', 'skills', 'experience', 'achievements', 'contact'];
-      const scrollPosition = window.scrollY + 160;
+    const sectionIds = ['home', 'projects', 'skills', 'experience', 'achievements', 'contact'];
+    const maxScroll = Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight
+    );
+    const viewportHeight = window.innerHeight;
 
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const id = sectionIds[i];
-        const element = document.getElementById(id);
-        if (element) {
-          const top = element.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(id);
-            break;
-          }
+    const contactEl = document.getElementById('contact');
+    const contactRect = contactEl?.getBoundingClientRect();
+    const contactInView =
+      contactRect &&
+      contactRect.top <= viewportHeight * 0.5 &&
+      contactRect.bottom > 0;
+    const nearBottom = viewportHeight + Math.ceil(scrollY) >= maxScroll - 120;
+
+    if (nearBottom || contactInView) {
+      setActiveSection('contact');
+      return;
+    }
+
+    const triggerOffset = Math.min(280, Math.max(160, viewportHeight * 0.3));
+    const scrollPosition = scrollY + triggerOffset;
+
+    for (let i = sectionIds.length - 1; i >= 0; i--) {
+      const id = sectionIds[i];
+      const element = document.getElementById(id);
+      if (element) {
+        const top = element.getBoundingClientRect().top + scrollY;
+        if (scrollPosition >= top) {
+          setActiveSection(id);
+          break;
         }
       }
-    };
+    }
+  };
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+  useEffect(() => {
+    const onScroll = () => scrollSpyRef.current?.();
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   const handleNavigate = (id) => {
@@ -215,6 +243,19 @@ export default function App() {
                 socials={profileData.socials}
               />
             </SectionReveal>
+            <footer
+              aria-label="Footer"
+              className="!mt-4 sm:!mt-6 relative h-44 sm:h-56 w-full overflow-hidden"
+            >
+              <FlickeringGrid
+                className="absolute inset-0 size-full"
+                squareSize={4}
+                gridGap={6}
+                color="#a8c7fa"
+                maxOpacity={0.35}
+                flickerChance={0.12}
+              />
+            </footer>
           </div>
         </main>
       </div>

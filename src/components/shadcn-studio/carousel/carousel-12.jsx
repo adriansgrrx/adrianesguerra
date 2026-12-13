@@ -5,6 +5,7 @@ import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 
 import { Carousel } from '@/components/ui/carousel'
+import { Pointer } from '@/components/ui/pointer'
 
 const PLACEHOLDER_IMAGE = '/project-placeholder.svg'
 
@@ -99,6 +100,7 @@ const RadialCarousel = ({ projects = [] }) => {
   const [active, setActive] = React.useState(0)
   const [dragOffset, setDragOffset] = React.useState(0)
   const [isDragging, setIsDragging] = React.useState(false)
+  const [pointerLabel, setPointerLabel] = React.useState('Swipe')
 
   const dragStateRef = React.useRef({
     active: false,
@@ -238,43 +240,55 @@ const RadialCarousel = ({ projects = [] }) => {
 
   return (
     <Carousel className="flex w-full flex-col items-center gap-6 py-4 select-none">
-      <div
-        className={`relative h-[356px] w-full overflow-hidden touch-pan-y ${
-          total > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
-        }`}
-        style={{ perspective: '1000px' }}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={(e) => finishDrag(e, false)}
-        onPointerCancel={(e) => finishDrag(e, true)}
-      >
-        {projects.map((project, i) => {
-          let offset = 0
-          if (total === 2) {
-            offset = i === safeActive ? 0 : i > safeActive ? 1 : -1
-          } else if (total > 2) {
-            const raw = (i - safeActive + total) % total
-            offset = raw > total / 2 ? raw - total : raw
-          }
+      <div className="relative w-full [@media(hover:hover)]:[&_*]:cursor-none">
+        <Pointer>
+          <div className="hidden [@media(hover:hover)]:inline-flex items-center gap-1 rounded-full bg-[#a8c7fa] px-3 py-1 text-xs font-mono font-medium text-[#0a315b] shadow-md whitespace-nowrap">
+            <span>{isDragging ? 'Swipe' : pointerLabel}</span>
+            {!isDragging && pointerLabel === 'View' && (
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            )}
+          </div>
+        </Pointer>
 
-          const { x, rotateY, scale, opacity, zIndex } = arcStyle(offset + dragOffset)
-          const isActive = offset === 0
-          const projectUrl = getProjectUrl(project)
+        <div
+          className={`relative h-[356px] w-full overflow-hidden touch-pan-y ${
+            total > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
+          }`}
+          style={{ perspective: '1000px' }}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={(e) => finishDrag(e, false)}
+          onPointerCancel={(e) => finishDrag(e, true)}
+        >
+          {projects.map((project, i) => {
+            let offset = 0
+            if (total === 2) {
+              offset = i === safeActive ? 0 : i > safeActive ? 1 : -1
+            } else if (total > 2) {
+              const raw = (i - safeActive + total) % total
+              offset = raw > total / 2 ? raw - total : raw
+            }
 
-          return (
-            <motion.div
-              key={project.id ?? i}
-              className={`absolute top-3 left-1/2 ${
-                isDragging
-                  ? 'cursor-grabbing'
-                  : !isActive || projectUrl
-                    ? 'cursor-pointer'
-                    : 'cursor-default'
-              }`}
-              style={{ width: 276, height: 320, marginLeft: -138, zIndex }}
-              animate={{ x, rotateY, scale, opacity }}
-              transition={isDragging ? { duration: 0.08, ease: 'linear' } : SPRING}
-              onClick={() => {
+            const { x, rotateY, scale, opacity, zIndex } = arcStyle(offset + dragOffset)
+            const isActive = offset === 0
+            const projectUrl = getProjectUrl(project)
+
+            return (
+              <motion.div
+                key={project.id ?? i}
+                className={`absolute top-3 left-1/2 ${
+                  isDragging
+                    ? 'cursor-grabbing'
+                    : !isActive || projectUrl
+                      ? 'cursor-pointer'
+                      : 'cursor-default'
+                }`}
+                style={{ width: 276, height: 320, marginLeft: -138, zIndex }}
+                animate={{ x, rotateY, scale, opacity }}
+                transition={isDragging ? { duration: 0.08, ease: 'linear' } : SPRING}
+                onMouseEnter={() => setPointerLabel(isActive && projectUrl ? 'View' : 'Swipe')}
+                onMouseLeave={() => setPointerLabel('Swipe')}
+                onClick={() => {
                 if (didSwipeRef.current) return
                 if (isActive) {
                   if (projectUrl) {
@@ -364,6 +378,7 @@ const RadialCarousel = ({ projects = [] }) => {
         {/* Left & Right Progressive Edge Blurs */}
         <SideProgressiveBlur side="left" />
         <SideProgressiveBlur side="right" />
+        </div>
       </div>
 
       {total > 1 && (

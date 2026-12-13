@@ -150,7 +150,7 @@ export const profileData = {
   contact: {
     heading: "Drop me a message",
     subheading:
-      "Excited to bring my skills to a forward-thinking team and open to opportunities in AI and software engineering.",
+      "Open to opportunities in AI and software development.",
     email: "adrianr.esguerra@gmail.com",
     phone: "(+63) 938 557 9510",
     phoneHref: "tel:+639385579510",
@@ -169,6 +169,10 @@ export const profileData = {
     {
       id: "facebook",
       href: "https://www.facebook.com/adriansgrrx/",
+    },
+    {
+      id: "instagram",
+      href: "https://www.instagram.com/adrian.esguerra",
     },
   ],
   seo: {
@@ -261,7 +265,7 @@ export const experiencesData = [
     period: "Feb 2026 – Present",
     location: "Mandaluyong City",
     description:
-      "Handle creation, update, and maintenance of master data records within Vertiv’s “source of truth”, coordinating service timelines and developing GenAI process automations.",
+      "Handle creation, update, and maintenance of master data records within Vertiv’s “source of truth”, coordinating service timelines.",
     highlights: [
       "Coordinate with Field Service Engineers, Technicians, Order Entry, Contracts Team, etc. to ensure accurate service timelines and data alignment.",
       "Initiated “Ivy”, an AI-powered MDM Chat Agent, using Vertiv's GenAI platform as a team process improvement to streamline data management workflows, which later adopted by other teams to have their own.",
@@ -329,11 +333,11 @@ export const achievementsData = [
     id: "associate-data-engineer-sql",
     title: "Associate Data Engineer in SQL",
     description:
-      "Professional certification validating SQL data manipulation, transformation, and relational pipeline fundamentals.",
+      "Certified by Datacamp in SQL for Data Engineering, demonstrating proficiency in relational database operations, table structuring, advanced joins, indexing, and data pipeline transformations.",
     date: "Jul 2025",
     type: "Certification",
     expandedDescription:
-      "Certified by Datacamp in SQL for Data Engineering, demonstrating proficiency in relational database operations, table structuring, advanced joins, indexing, and data pipeline transformations.",
+      "",
     details: [
       "Validated skills in SQL data querying, filtering, and aggregation.",
       "Applied relational schema design, primary and foreign key constraints.",
